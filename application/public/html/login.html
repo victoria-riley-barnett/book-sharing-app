@@ -1,0 +1,61 @@
+<html lang ="en">
+  <head>
+    <title>Login</title>
+    <meta charset="UTF-8">
+  </head>
+  <body>
+    <header role='banner'>
+      <div class="bannerdiv" id="banner-login">
+        <h3>Login to OBR</h3>
+        <p>Logging in allows you to save your progress, download books at maximum speed, save & sync notes and annotations, and keep up with a friend's reading!</p>
+      </div>
+      <nav>
+        <ul>
+            <li><a href="/application/public/html/index.html">Home</a></li>
+            <li><a href="/application/public/html/books.html">Books</a></li>
+            <li><a href="/application/public/html/login.html">Login</a></li>
+            <li><a href="/application/public/html/registration.html">Register</a></li>
+            <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
+        </ul>
+      </nav>
+      <div>
+        <form action="/application/public/html/search.html">
+          <input type="text" placeholder="Search.." name="search">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </Header>
+    <hr>
+    <div id="loginbox">
+      <fieldset>
+      <legend>Login:</legend>
+        <form action="#">
+            <ul>
+              <li>
+                <label for="username">Username:</label required>
+                <input type="text" id="username" name="username" placeholder="Username" required>
+              </li>
+              <li>
+                <label for="password">Password:</label required>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+              </li>
+              <input type="submit" value="Login">
+            </ul>
+        </form>
+        <aside>
+          <p>Don't have an account? <a href="/application/public/html/registration.html">Register</a></p>
+        </aside>
+      </fieldset>
+    </div>
+    <hr>
+    <footer>
+      <div id="footer">
+        <p>OpenBookReader</p>
+        <p>An open platform for sharing free books.</p>
+      </div>
+      <div>
+        MIT License
+      </div>
+    </footer>
+  </body>
+</htlm>

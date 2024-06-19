@@ -1,0 +1,78 @@
+<html lang ="en">
+  <head>
+    <title>Registration</title>
+    <meta charset="UTF-8">
+  </head>
+  <body>
+    <header role='Banner'x>
+      <div class="bannerdiv" id="banner-reg">
+        <h3>Register for OpenBookReader</h3>
+        <p>Registration creates an account so OBR's cloud reader can track your progress, save & sync notes and annotations, find and add friends, rate books, and upload your own.</p>
+      </div>
+      <nav>
+        <ul>
+            <li><a href="/application/public/html/index.html">Home</a></li>
+            <li><a href="/application/public/html/books.html">Books</a></li>
+            <li><a href="/application/public/html/login.html">Login</a></li>
+            <li><a href="/application/public/html/registration.html">Register</a></li>
+            <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
+        </ul>
+      </nav>
+      <div>
+        <form action="/application/public/html/search.html">
+          <input type="text" placeholder="Search.." name="search">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </Header>
+    <hr>
+    <div id="registration">
+      <fieldset>
+      <legend>Registration:</legend>
+          <form action="#">
+              <ul>
+                  <li>
+                      <label for="username">Username:</label required>
+                      <input type="text" id="username" name="username" placeholder="Username" required>
+                  </li>
+                  <li>
+                      <label for="email">Email:</label required>
+                      <input type="email" id="email" name="email" placeholder="email@address.com" required>
+                </li>
+                  <li>
+                      <label for="password">Password:</label required>
+                      <input type="password" id="password" name="password" placeholder="Password" required>
+                  </li>
+                  <li>
+                      <label for="password">Repeat Password:</label required>
+                      <input type="password" id="password2" name="password2" placeholder="Repeat Password" required>
+                  </li>
+                  <li>
+                      <label for="agecheck">Please confirm you are over 13:</label required>
+                      <input type="checkbox" id="agecheck" name="agecheck" required>
+                  </li>
+                  <li>
+                      <label for="tos">I agree to the <a href="/application/public/html/tos.html">Terms of Service</a></label required>
+                      <input type="checkbox" id="tos" name="tos" required>
+                  </li>
+                  <li>
+                    <label for="privacy">I agree to the <a href="/application/public/html/privacy.html">Privacy Policy</a></label required>
+                    <input type="checkbox" id="privacy" name="privacy" required>
+                  </li>
+                  <input type="submit" value="Register">
+              </ul>   
+          </form>
+      </fieldset>
+      </div>
+    <hr>
+    <footer>
+      <div id="footer">
+        <p>OpenBookReader</p>
+        <p>An open platform for sharing free books.</p>
+      </div>
+      <div>
+        MIT License
+      </div>
+    </footer>
+  </body>
+</htlm>
