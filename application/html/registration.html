@@ -5,7 +5,7 @@
   </head>
   <body>
     <header role='Banner'x>
-      <div>
+      <div class="bannerdiv" id="banner-reg">
         <h3>Register for OpenBookReader</h3>
         <p>Registration creates an account so OBR's cloud reader can track your progress, save & sync notes and annotations, find and add friends, rate books, and upload your own.</p>
       </div>
@@ -30,6 +30,10 @@
                       <input type="text" id="username" name="username" placeholder="Username" required>
                   </li>
                   <li>
+                      <label for="email">Email:</label required>
+                      <input type="email" id="email" name="email" placeholder="email@address.com" required>
+                </li>
+                  <li>
                       <label for="password">Password:</label required>
                       <input type="password" id="password" name="password" placeholder="Password" required>
                   </li>
@@ -38,10 +42,14 @@
                       <input type="password" id="password2" name="password2" placeholder="Repeat Password" required>
                   </li>
                   <li>
-                          <label for="email">Email:</label required>
-                          <input type="email" id="email" name="email" placeholder="email@address.com" required>
+                      <label for="agecheck">Please confirm you are over 13:</label required>
+                      <input type="checkbox" id="agecheck" name="agecheck" required>
                   </li>
-                  <input type="submit" value="Login">
+                  <li>
+                      <label for="tos">I agree to the <a href="/application/html/tos.html">Terms of Service</a></label required>
+                      <input type="checkbox" id="tos" name="tos" required>
+                  </li>
+                  <input type="submit" value="Register">
               </ul>   
           </form>
       </fieldset>
