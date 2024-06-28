@@ -2,30 +2,31 @@
   <head>
     <title>Upload</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'>
       <div class="bannerdiv" id="banner-upload">
-        <h3>Upload a Book</h3>
+        <h2>Upload a Book</h2>
         <p>Upload a book to share with the OpenBookReader community.</p>
-        <nav>
-          <ul>
-              <li><a href="/application/public/html/index.html">Home</a></li>
-              <li><a href="/application/public/html/books.html">Books</a></li>
-              <li><a href="/application/public/html/login.html">Login</a></li>
-              <li><a href="/application/public/html/registration.html">Register</a></li>
-              <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
-          </ul>
-        </nav>
-        <div>
-          <form action="/application/public/html/search.html">
-            <input type="text" placeholder="Search.." name="search">
-            <button type="submit">Submit</button>
-          </form>
-        </div>
+      </div>
+      <nav>
+        <ul>
+            <li><a href="/application/public/html/index.html">Home</a></li>
+            <li><a href="/application/public/html/books.html">Books</a></li>
+            <li><a href="/application/public/html/login.html">Login</a></li>
+            <li><a href="/application/public/html/registration.html">Register</a></li>
+            <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
+        </ul>
+      </nav>
+      <div class="search">
+        <form action="/application/public/html/search.html">
+          <input type="text" placeholder="Search.." name="search">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
     </Header>
-    <hr>
-    <div id="uploadbox">
+    <div id="uploadbox" class="content">
       <fieldset>
         <legend>Upload a Book</legend>
         <form action="#">
@@ -62,14 +63,16 @@
             </ul>
       </fieldset>
     </div>
-    <hr>
     <footer>
       <div id="footer">
         <p>OpenBookReader</p>
         <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
+        <p id="license">
+          MIT License
+        </p>
+        <p id="contact">
+          Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+        </p>
       </div>
     </footer>
   </body>

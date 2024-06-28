@@ -2,11 +2,12 @@
   <head>
     <title>Books</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'>
       <div class="bannerdiv" id="banner-books">
-        <h3>Books</h3>
+        <h2>Books</h2>
         <p>Find books to read, shared by the OpenBookReader community.</p>
       </div>
       <nav>
@@ -18,16 +19,16 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
-        </div>
+      </div>
     </Header>
-    <hr>
-    <div>
-      <table role="table">
+    <div class="content">
+      <h3 id="table-id">Books in our database:</h3>
+      <table role="table" class="booktable">
         <tr>
           <th>Book</th>
           <th>Author</th>
@@ -41,14 +42,16 @@
           <td>4/5</td>
       </table>
     </div>
-    <hr>
     <footer>
       <div id="footer">
         <p>OpenBookReader</p>
         <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
+        <p id="license">
+          MIT License
+        </p>
+        <p id="contact">
+          Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+        </p>
       </div>
     </footer>
   </body>

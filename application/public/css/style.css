@@ -1,8 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+header {
+  border-bottom: 1px solid #000;
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+  padding: 10px;
+}
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font-family: 1em, "Carlito", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  background-color: #304463;
+  margin: 0;
+  padding: 0;
+  color: #FFF8DB;
+  font-size: 1em;
+}
+h2 {
+  margin: 0;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 40%;
+  background-color: #304463;
+}
+
+nav ul li {
+  flex-grow: 1;
+  display: flexbox;
+  margin-right: 10px;
+  padding: 4px;
+  
+}
+
+nav ul li a {
+  font-family: "Carlito-bold", sans-serif;
+  font-style: normal
 }
 
 a {
-  color: #00B7FF;
+  text-decoration: none;
+  color: #FFC7ED;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.bannerdiv {
+  margin: 0%;
+  width: 80%;
+}
+.content {
+  padding: 10px;
+}
+
+fieldset {
+  border: 1px solid #FFF8DB;
+  padding: 0%;
+  margin: 0%;
+}
+fieldset form ul {
+  list-style: none;
+  padding: 10px;
+  margin: 0;
+}
+fieldset form ul li {
+  margin-bottom: 10px;
+}
+fieldset legend {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+table, th, td {
+  border: 1px solid #FFF8DB;
+  text-align: left;
+  padding: 10px;
+}
+
+table {
+  width: 90%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+footer {
+  border-top: 1px solid #000;
+  padding-top: 10px;
+  margin-top: 10px;
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+#footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 80%;
+  margin: 0 auto;
+}
+
+#footer p {
+  margin: 0;
+  padding: 10px;
+  text-align: justify;
+}
+
+.inner-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 80%;
+}
+
+button {
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+  border: none;
+  padding: 10px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+input {
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+  border: none;
+  padding: 5px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.search form input {
+  background-color: #304463;
+  color: #FFF8DB;
+  box-sizing: border-box;
+}
+.search form button {
+  background-color: #304463;
+  color: #FFF8DB;
+  box-sizing: border-box;
+}
+
+.search {
+position: relative;
+float: right;
+top: -50px;
+}
+.search form {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
 }

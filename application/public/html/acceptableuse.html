@@ -2,12 +2,14 @@
   <head>
     <title>AUP</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'>   
       <div class="bannerdiv" id="banner-aup">
         <h1>OpenBookReader</h1>
         <p>An open platform for sharing books.</p>
+      </div>
       <nav>
         <ul>
             <li><a href="/application/public/html/index.html">Home</a></li>
@@ -17,15 +19,14 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
-        </div>
+      </div>
     </Header>
-    <hr>
-    <div>
+    <div class="content">
         <h2>Acceptable Use Policy</h2>
         <p>By using OpenBookReader, you agree to the following:</p>
         <ul>
@@ -33,14 +34,16 @@
         </ul>
         <p>Violation of the Acceptable Use Policy can result in removal of your account, content, & an IP block.</p>
     </div>
-    <hr>
     <footer>
       <div id="footer">
         <p>OpenBookReader</p>
         <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
+        <p id="license">
+          MIT License
+        </p>
+        <p id="contact">
+          Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+        </p>
       </div>
     </footer>
     </body>

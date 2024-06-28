@@ -2,11 +2,12 @@
   <head>
     <title>Login</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='banner'>
       <div class="bannerdiv" id="banner-login">
-        <h3>Login to OBR</h3>
+        <h2>Login to OBR</h2>
         <p>Logging in allows you to save your progress, download books at maximum speed, save & sync notes and annotations, and keep up with a friend's reading!</p>
       </div>
       <nav>
@@ -18,15 +19,14 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
       </div>
     </Header>
-    <hr>
-    <div id="loginbox">
+    <div id="loginbox" class="content">
       <fieldset>
       <legend>Login:</legend>
         <form action="#">
@@ -47,14 +47,16 @@
         </aside>
       </fieldset>
     </div>
-    <hr>
     <footer>
       <div id="footer">
         <p>OpenBookReader</p>
         <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
+        <p id="license">
+          MIT License
+        </p>
+        <p id="contact">
+          Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+        </p>
       </div>
     </footer>
   </body>

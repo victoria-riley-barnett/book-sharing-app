@@ -2,6 +2,7 @@
   <head>
     <title>Home</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'>   
@@ -18,35 +19,46 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
-        </div>
+      </div>
     </Header>
-    <hr>
-    <div>
+    <div class="content">
       <h2>Welcome to OpenBookReader</h2>
       <p>OpenBookReader is an open platform for sharing free books. You can read books online, download books, and upload your own books. Registration gives you the ability to keep track of your favorite books, share your progress cross-platform, and look at your friend's favorite books on OBR.</p>
-      </div>
+      <div class="inner-content">
       <article id="recent">
         <h3>Recent Books</h3>
-        <p>Check out the most recent books uploaded to OpenBookReader on the <a href="/application/public/html/books.html">Books</a> page.</p>
+        <p>Check out the most recent books uploaded to OpenBookReader:</p>
+        <div class="recent-books">
+          <ul>
+            <li>
+              <p><a href="/application/public/html/viewbook.html">Book example 1</a></p>
+            </li>
+          </ul>
+        </div>
+        <button><a href="/application/public/html/books.html">Books</a></button>
       </article>
       <section id="about">
         <h3>About OpenBookReader</h3>
         <p>OpenBookReader is an open platform for sharing free books. We believe that books should be free and accessible to everyone. We are a community of readers and writers who believe knowledge shouldn't be a commodity. Join us today and start sharing your favorite books with the world!</p>
         <button><a href="/application/public/html/registration.html">Register</a></button>
       </section>
-        <hr>
+    </div>
+    </div>
     <footer>
       <div id="footer">
         <p>OpenBookReader</p>
         <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
+        <p id="license">
+          MIT License
+        </p>
+        <p id="contact">
+          Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+        </p>
       </div>
     </footer>
     </body>

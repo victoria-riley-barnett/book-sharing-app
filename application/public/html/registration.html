@@ -2,11 +2,12 @@
   <head>
     <title>Registration</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'x>
       <div class="bannerdiv" id="banner-reg">
-        <h3>Register for OpenBookReader</h3>
+        <h2>Register for OpenBookReader</h2>
         <p>Registration creates an account so OBR's cloud reader can track your progress, save & sync notes and annotations, find and add friends, rate books, and upload your own.</p>
       </div>
       <nav>
@@ -18,15 +19,14 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
       </div>
     </Header>
-    <hr>
-    <div id="registration">
+    <div id="registration" class="content">
       <fieldset>
       <legend>Registration:</legend>
           <form action="#">
@@ -64,15 +64,17 @@
           </form>
       </fieldset>
       </div>
-    <hr>
-    <footer>
-      <div id="footer">
-        <p>OpenBookReader</p>
-        <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
-        MIT License
-      </div>
-    </footer>
+      <footer>
+        <div id="footer">
+          <p>OpenBookReader</p>
+          <p>An open platform for sharing free books.</p>
+          <p id="license">
+            MIT License
+          </p>
+          <p id="contact">
+            Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+          </p>
+        </div>
+      </footer>
   </body>
 </htlm>

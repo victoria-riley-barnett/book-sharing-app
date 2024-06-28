@@ -2,11 +2,12 @@
   <head>
     <title>Book:</title>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
   </head>
   <body>
     <header role='Banner'x>
       <div class="bookbanner">
-        <h1>[book title]</h1>
+        <h2>[book title]</h2>
         <p>[book author]</p>
       </div>
       <nav>
@@ -18,15 +19,14 @@
             <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="search">
         <form action="/application/public/html/search.html">
           <input type="text" placeholder="Search.." name="search">
           <button type="submit">Submit</button>
         </form>
       </div>
     </Header>
-    <hr>
-    <div class="bookinfo">
+    <div id="bookinfo" class="content">
       <h2>Book:</h2>
       <p>Author: </p>
       <p>Genre: </p>
@@ -35,7 +35,6 @@
       <p>Comments: </p>
       <button>Read</button>
       <button>Download</button>
-    </div>
     <div class="booktags">
       <h4>Tags:</h4>
       <div class="tag">
@@ -45,14 +44,21 @@
         <p>[tag2]</p>
       </div>
     </div>
-    <footer>
-      <div id="footer">
-        <p>OpenBookReader</p>
-        <p>An open platform for sharing free books.</p>
-      </div>
-      <div>
+  </div>
+  <footer>
+    <div id="footer">
+      <p>OpenBookReader</p>
+      <p>An open platform for sharing free books.</p>
+      <p id="license">
         MIT License
-      </div>
-    </footer>
+      </p>
+      <p id="contact">
+        Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+      </p>
+      <p id="contact">
+        Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
+      </p>
+    </div>
+  </footer>
   </body>
 </htlm>
