@@ -1,56 +1,61 @@
 <html lang ="en">
   <head>
     <title>Home</title>
-    <link rel="icon" href="/application/public/html/favicon.ico"/>
+    <link rel="icon" href="/favicon.ico"/>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <link rel="stylesheet" type="text/css" href="../css/style.css">
     <script defer src="../js/script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
   </head>
-  <body>
-    <header role='Banner'>   
-      <div class="bannerdiv" id="banner-home">
-        <h1>OpenBookReader</h1>
-        <p>An open platform for sharing books.</p>
+  <header class="header">
+      <div class="nav-container">
+        <span class="logo">OpenBookReader</span>
+        <nav class="nav">
+          <ul class="nav-ul-one">
+              <li class="nav-link"><a href="/application/public/html/index.html">Home</a></li>
+              <li class="nav-link"><a href="/application/public/html/books.html">Books</a></li>
+              <li class="nav-link"><a href="/application/public/html/tos.html">Terms of Service</a></li>
+          </ul>
+          <ul class="nav-ul-two">
+            <li class="nav-link"><a href="/application/public/html/registration.html">Register</a></li>
+            <li class="nav-link"><a href="/application/public/html/login.html">Login</a></li>
+            <li class="nav-link"><a href="/application/public/html/uploadbook.html">Upload</a></li>
+          </ul>
+        </nav>
+        <span class="hamburger-menu material-symbols-outlined">menu</span>
       </div>
-      <nav>
-        <ul>
-            <li><a href="/application/public/html/index.html">Home</a></li>
-            <li><a href="/application/public/html/books.html">Books</a></li>
-            <li><a href="/application/public/html/login.html">Login</a></li>
-            <li><a href="/application/public/html/registration.html">Register</a></li>
-            <li><a href="/application/public/html/uploadbook.html">Upload</a></li>
-        </ul>
-      </nav>
-      <div class="search">
-        <form action="/application/public/html/search.html">
-          <input type="text" placeholder="Search.." name="search">
-          <button type="submit">Submit</button>
-        </form>
-      </div>
-    </Header>
+    </header>
+    <body>
     <div class="content">
       <h2>Welcome to OpenBookReader</h2>
       <p>OpenBookReader is an open platform for sharing free books. You can read books online, download books, and upload your own books. Registration gives you the ability to keep track of your favorite books, share your progress cross-platform, and look at your friend's favorite books on OBR.</p>
       <div class="inner-content">
-      <article id="recent">
-        <h3>Recent Books</h3>
-        <p>Check out the most recent books uploaded to OpenBookReader:</p>
-        <div class="recent-books">
-          <ul>
-            <li>
-              <p><a href="/application/public/html/viewbook.html">Book example 1</a></p>
-            </li>
-          </ul>
-        </div>
-        <button><a href="/application/public/html/books.html">Books</a></button>
-      </article>
-      <section id="about">
-        <h3>About OpenBookReader</h3>
-        <p>OpenBookReader is an open platform for sharing free books. We believe that books should be free and accessible to everyone. We are a community of readers and writers who believe knowledge shouldn't be a commodity. Join us today and start sharing your favorite books with the world!</p>
-        <button><a href="/application/public/html/registration.html">Register</a></button>
-      </section>
-      <div class="inner-content">
+      <div class="articles">
+        <article id="recent">
+          <h3>Recent Books</h3>
+          <p>Check out the most recent books uploaded to OpenBookReader:</p>
+          <div class="recent-books">
+            <ul>
+              <li>
+                <p><a href="/application/public/html/viewbook.html">Book example 1</a></p>
+              </li>
+            </ul>
+          </div>
+          <button><a href="/application/public/html/books.html">Books</a></button>
+        </article>
+        <article id="about">
+          <h3>About OpenBookReader</h3>
+          <p>OpenBookReader is an open platform for sharing free books. We believe that books should be free and accessible to everyone. We are a community of readers and writers who believe knowledge shouldn't be a commodity. Join us today and start sharing your favorite books with the world!</p>
+          <button><a href="/application/public/html/registration.html">Register</a></button>
+        </article>
+      </div>
+      <div id="photocount">
 
+      </div>
+      <div id="gallery">
       </div>
     </div>
     </div>

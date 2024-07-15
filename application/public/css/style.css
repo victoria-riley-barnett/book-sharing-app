@@ -1,64 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+.content {
+  margin: 10px;
+}
 
 header {
-  border-bottom: 1px solid #000;
-  background-color: #7D8ABC;
+  background: #7D8ABC;
   color: #FFF8DB;
-  padding: 10px;
+  padding: .5rem 0;
 }
+
 body {
-  font-family: 1em, "Carlito", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+  font-family: "Carlito", sans-serif;
   background-color: #304463;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   color: #FFF8DB;
   font-size: 1em;
+  overflow: scroll;
 }
 h2 {
   margin: 0;
 }
 
-nav ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.nav-container {
   display: flex;
-  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  width: 40%;
-  background-color: #304463;
+  padding: 0 15px;
+  margin: 0 auto;
 }
 
-nav ul li {
+.nav-container .logo{
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.nav {
+  display: flex;
   flex-grow: 1;
-  display: flexbox;
-  margin-right: 10px;
-  padding: 4px;
-  
 }
 
-nav ul li a {
-  font-family: "Carlito-bold", sans-serif;
-  font-style: normal
+ul {
+  list-style: none;
+}
+
+.nav-ul-one {
+  margin: 0 auto;
+}
+
+.nav-container, .nav-ul-one, .nav-ul-two {
+  display: flex;
+  gap: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.hamburger-menu {
+  display: none;
+  cursor: pointer;
 }
 
 a {
   text-decoration: none;
-  color: #FFC7ED;
+  color: inherit;
 }
 
 a:hover {
   text-decoration: underline;
-}
-
-.bannerdiv {
-  margin: 0%;
-  width: 80%;
-}
-.content {
-  padding: 10px;
+  color: #FFC7ED;
 }
 
 fieldset {
@@ -119,9 +133,47 @@ footer {
 
 .inner-content {
   display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  width: 95%;
+}
+
+.articles {
+  display: flex;
   flex-direction: row;
   justify-content: space-between;
-  width: 80%;
+}
+
+article {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 98%;
+  margin: 10px;
+  padding: 10px;
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+}
+
+article button {
+  background-color: #304463;
+  align-items: flex-end;
+  max-width: 5rem;
+  margin: 0 auto;
+}
+
+article button a {
+  color: #FFC7ED;
+}
+
+.booktable {
+  margin: 1rem auto;
+  padding: 10px;
+}
+
+.booktable th {
+  background-color: #7D8ABC;
+  color: #FFF8DB;
 }
 
 button {
@@ -132,6 +184,9 @@ button {
   margin: 10px;
   cursor: pointer;
 }
+button a:hover {
+  text-decoration: underline;
+}
 
 input {
   background-color: #7D8ABC;
@@ -141,7 +196,7 @@ input {
   margin: 5px;
   cursor: pointer;
 }
-
+b
 input:focus {
   background-color: #FFC7ED;
   color: #304463;
@@ -152,28 +207,49 @@ input:hover {
   color: #304463;
 }
 
+textarea {
+  background-color: #7D8ABC;
+  color: #FFF8DB;
+  border: none;
+  padding: 5px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+textarea:focus {
+  background-color: #FFC7ED;
+  color: #304463;
+}
+
+textarea:hover {
+  background-color: #FFC7ED;
+  color: #304463;
+}
+
+/*
 .search form input {
   background-color: #304463;
   color: #FFF8DB;
-  box-sizing: border-box;
 }
 .search form button {
   background-color: #304463;
   color: #FFF8DB;
-  box-sizing: border-box;
 }
 
 .search {
-position: relative;
-float: right;
-top: -50px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #7D8ABC;
 }
+
 .search form {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  width: 100%;
 }
+*/
 
 .regerror {
   color: #FFF8DB;
@@ -182,4 +258,82 @@ top: -50px;
   padding: 5px;
 }
 
+#gallery {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 10px;
+  background-color: #7D8ABC;
+  overflow-wrap: break-word;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
 
+#gallery div{
+  display: flex;
+  padding: 10px;
+  margin: 10px;
+  flex-direction: column;
+  align-items: center;
+}
+
+#gallery img {
+  width: 200px;
+  margin: 10px;
+}
+
+.gallery-title {
+  width: 200px;
+  text-align: center;
+}
+
+#gallery h4 {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .nav-container .logo{
+    font-size: 1.2rem;
+    z-index: 2;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 2rem;
+    height: fit-content;
+    padding: 2rem;
+  }
+
+  .nav--ul__one,
+    .nav--ul__two {
+        flex-direction: column;
+        gap: .6rem;
+    }
+
+    .hamburger-menu {
+        display: block;
+
+        z-index: 2;
+    }
+
+    .nav {
+        position: absolute;
+        top: 0;
+        right: -100%;
+        bottom: 0;
+        width: 100%;
+
+        padding-top: 4rem;
+
+        align-items: center;
+        text-align: center;
+        background-color: #304463;
+        color: white;
+
+        transition: 0.15s ease-in-out;
+    }
+
+    .nav.active {
+        right: 0;
+    }
+}
