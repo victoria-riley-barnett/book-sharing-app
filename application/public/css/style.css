@@ -142,6 +142,16 @@ input {
   cursor: pointer;
 }
 
+input:focus {
+  background-color: #FFC7ED;
+  color: #304463;
+}
+
+input:hover {
+  background-color: #FFC7ED;
+  color: #304463;
+}
+
 .search form input {
   background-color: #304463;
   color: #FFF8DB;
@@ -164,3 +174,12 @@ top: -50px;
   justify-content: space-between;
   width: 100%;
 }
+
+.regerror {
+  color: #FFF8DB;
+  display: none;
+  background: #7D8ABC;
+  padding: 5px;
+}
+
+

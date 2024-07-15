@@ -2,7 +2,8 @@
   <head>
     <title>Registration</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" type="text/css" href="/application/public/css/style.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <script defer src="../js/script.js"></script>
   </head>
   <body>
     <header role='Banner'x>
@@ -29,37 +30,50 @@
     <div id="registration" class="content">
       <fieldset>
       <legend>Registration:</legend>
-          <form action="#">
+          <form id="register-form">
               <ul>
                   <li>
-                      <label for="username">Username:</label required>
-                      <input type="text" id="username" name="username" placeholder="Username" required>
+                      <label for="username">Username:</label>
+                      <input type="text" id="username" name="username" placeholder="Username">
+                      <span class="regerror" id="usernameerror1"></span>
+                      <span class="regerror" id="usernameerror2"></span>
                   </li>
                   <li>
-                      <label for="email">Email:</label required>
-                      <input type="email" id="email" name="email" placeholder="email@address.com" required>
+                      <label for="email">Email:</label>
+                      <input type="email" id="email" name="email" placeholder="email@address.com">
+                      <span class="regerror" id="emailerror"></span>
                 </li>
                   <li>
-                      <label for="password">Password:</label required>
-                      <input type="password" id="password" name="password" placeholder="Password" required>
+                      <label for="password">Password:</label>
+                      <input type="password" id="password" name="password" placeholder="Password">
+                      <span class="regerror" id="passworderror"></span>
+                      <span class="regerror" id="passworderror2"></span>
+                      <span class="regerror" id="passworderror3"></span>
+                      <span class="regerror" id="passworderror4"></span>
                   </li>
                   <li>
-                      <label for="password">Repeat Password:</label required>
-                      <input type="password" id="password2" name="password2" placeholder="Repeat Password" required>
+                      <label for="password">Repeat Password:</label>
+                      <input type="password" id="password2" name="password2" placeholder="Repeat Password">
+                      <span class="regerror" id="password2error"></span>
+                      <span class="regerror" id="password2error2"></span>
+                      <span class="regerror" id="password2error3"></span>
+                      <span class="regerror" id="password2error4"></span>
+                      <span class="regerror" id="password2error5"></span>
+                      
                   </li>
                   <li>
-                      <label for="agecheck">Please confirm you are over 13:</label required>
-                      <input type="checkbox" id="agecheck" name="agecheck" required>
+                      <label for="agecheck">Please confirm you are over 13:</label>
+                      <input type="checkbox" id="agecheck" name="agecheck">
                   </li>
                   <li>
                       <label for="tos">I agree to the <a href="/application/public/html/tos.html">Terms of Service</a></label required>
-                      <input type="checkbox" id="tos" name="tos" required>
+                      <input type="checkbox" id="tos" name="tos">
                   </li>
                   <li>
                     <label for="privacy">I agree to the <a href="/application/public/html/privacy.html">Privacy Policy</a></label required>
-                    <input type="checkbox" id="privacy" name="privacy" required>
+                    <input type="checkbox" id="privacy" name="privacy">
                   </li>
-                  <input type="submit" value="Register">
+                  <input type="submit" value="Register" id="submit">
               </ul>   
           </form>
       </fieldset>
@@ -68,9 +82,6 @@
         <div id="footer">
           <p>OpenBookReader</p>
           <p>An open platform for sharing free books.</p>
-          <p id="license">
-            MIT License
-          </p>
           <p id="contact">
             Contact: <a href="https://github.com/victoria-riley-barnett">@victoria-riley-barnett</a>
           </p>
