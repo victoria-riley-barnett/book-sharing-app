@@ -19,9 +19,9 @@ Please follow the instructions below and fill in the information requested when 
 # Build/Run Instructions
 
 ## Build Instructions
-1. steps here
-2. steps here
+1. Install NodeJS
+2. In the application folder, run "npm install"
 
 ## Run Instructions
-1. steps here
-2. steps here 
+1. Run "npm start" in the application folder
+2. Visit http://localhost:3000/
