@@ -1,0 +1,37 @@
+<div id="uploadbox" class="content">
+      <fieldset>
+        <legend>Upload a Book</legend>
+        <form action="#">
+            <ul>
+              <li>
+                <label for="title">Title:</label required>
+                <input type="text" id="title" name="title" placeholder="Title" required>
+              </li>
+              <li>
+                <label for="author">Author:</label required>
+                <input type="text" id="author" name="author" placeholder="Author" required>
+              </li>
+              <li>
+                <label for="genre">Genre:</label required>
+                <input type="text" id="genre" name="genre" placeholder="Genre" required>
+              </li>
+              <li>
+                <label for="description">Description:</label required>
+                <textarea id="description" name="description" placeholder="Description"></textarea>
+              </li>
+              <li>
+                <label for="file">File:</label required>
+                <input type="file" id="file" name="file" required>
+                <aside>Supported file types: .pdf, .epub, .mobi, .rtf, .txt</aside>
+              </li>
+              <li>
+                <label for="tos">I agree to the <a href="/tos">Terms of Service</a></label required>
+                <input type="checkbox" id="tos" name="tos" required>
+              </li>
+              <li>
+                <label for="acceptableuse">I agree to the <a href="/acceptableuse">Acceptable Use Policy</a></label required> 
+                <input type="checkbox" id="acceptableuse" name="acceptableuse" required>
+              <input type="submit" value="Upload">
+            </ul>
+      </fieldset>
+    </div>

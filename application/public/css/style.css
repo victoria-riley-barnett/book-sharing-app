@@ -226,6 +226,10 @@ textarea:hover {
   color: #304463;
 }
 
+li label a {
+  text-decoration: underline;
+}
+
 /*
 .search form input {
   background-color: #304463;
