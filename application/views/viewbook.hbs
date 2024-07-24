@@ -1,19 +1,15 @@
 <div id="bookinfo" class="content">
-      <h2>Book:</h2>
-      <p>Author: </p>
-      <p>Genre: </p>
-      <p>Summary/Description: </p>
-      <p>Rating: </p>
-      <p>Comments: </p>
+      <h2>{{this.curBook.bookTitle}}</h2>
+      <p>Author: {{this.curBook.author}}</p>
+      <p>Genre: {{this.curBook.genre}}</p>
+      <p>Summary/Description: {{this.curBook.summary}}</p>
+      <p>Rating: {{this.curBook.rating}}</p>
       <button>Read</button>
       <button>Download</button>
     <div class="booktags">
-      <h4>Tags:</h4>
-      <div class="tag">
-        <p>[tag]</p>
-      </div>
-      <div class="tag">
-        <p>[tag2]</p>
-      </div>
+    <h3>Tags:</h3>
+{{#each this.curBook.tags}}
+  <span class="tag"><a href="/../{{this}}">{{this}}</a></span>
+{{/each}}
     </div>
 </div>

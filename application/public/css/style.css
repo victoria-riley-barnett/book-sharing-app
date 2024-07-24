@@ -230,6 +230,23 @@ li label a {
   text-decoration: underline;
 }
 
+#bookinfo p {
+  padding-top: .5em;
+}
+
+#return {
+display: block;
+margin: 0 auto;
+}
+
+#light:hover {
+
+}
+
+#light {
+background-color: #304463;
+}
+
 /*
 .search form input {
   background-color: #304463;

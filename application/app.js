@@ -4,23 +4,23 @@ const favicon = require('serve-favicon');
 const path = require("path");
 const cookieParser = require("cookie-parser");
 const logger = require("morgan");
-const handlebars = require("express-handlebars");
+const Handlebars = require("express-Handlebars");
 const indexRouter = require("./routes/index");
 const usersRouter = require("./routes/users");
+const { title } = require("process");
 
 const app = express();
 
 app.engine(
   "hbs",
-  handlebars({
+  Handlebars({
     layoutsDir: path.join(__dirname, "views/layouts"), //where to look for layouts
     partialsDir: path.join(__dirname, "views/partials"), // where to look for partials
-    extname: ".hbs", //expected file extension for handlebars files
+    extname: ".hbs", //expected file extension for Handlebars files
     defaultLayout: "layout", //default layout for app, general template for all pages in app
-    helpers: {}, //adding new helpers to handlebars for extra functionality
+    helpers: {}, //adding new helpers to Handlebars for extra functionality
   })
 );
-
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));
@@ -45,8 +45,7 @@ app.use("/users", usersRouter); // route middleware from ./routes/users.js
  */
 app.use((req,res,next) => {
   next(createError(404, `The route ${req.method} : ${req.url} does not exist.`));
-})
-  
+});
 
 /**
  * Error Handler, used to render the error html file
@@ -60,5 +59,6 @@ app.use(function (err, req, res, next) {
   res.status(err.status || 500);
   res.render("error");
 });
+
 
 module.exports = app;

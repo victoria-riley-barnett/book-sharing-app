@@ -1,0 +1,21 @@
+<table role="table" class="booktable">
+    <tr>
+        <th>Book</th>
+        <th>Author</th>
+        <th>Tags</th>
+        <th>Rating</th>
+    </tr>
+{{#each books}}
+    <tr>
+        <td><a href="/books/{{id}}">{{bookTitle}}</a></td>
+        <td><a href="/books/authors/{{author}}">{{author}}</a></td>
+        <td>
+{{#each tags}}
+        <span><a href="/../{{this}}">{{this}}</a> </span>
+{{/each}}
+        </td>
+        <td>{{rating}}</td>
+    </tr>
+{{/each}}
+</table>
+</div>

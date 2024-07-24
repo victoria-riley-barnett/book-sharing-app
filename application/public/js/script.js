@@ -6,6 +6,7 @@ const form = document.getElementById('register-form');
 const gallery = document.getElementById('gallery');
 const arr = [username, password, passwordTwo, email];
 
+
 if (form) {
     username.addEventListener("input", (event) => {
         
@@ -130,75 +131,10 @@ if (form) {
     });
 }
 
-if (gallery) {
-    var imgCount = 0;
-    var imgCountDiv = document.createElement('p');
-    
-    async function getData() {
-        const response = await fetch("https://jsonplaceholder.typicode.com/albums/2/photos");
-        const data = await response.json();
-        for(let i = 0; i < data.length; i++) {
-            const div = document.createElement('div');
-            const titlediv = document.createElement('div');
-            const img = document.createElement('img');
-            const p = document.createElement('p');
-            const h4 = document.createElement('h4');
-            div.classList.add('gallery-item');
-            titlediv.classList.add('gallery-title');
-            h4.innerHTML = "ID: " + data[i].id;
-            img.src = data[i].url;
-            p.innerHTML = data[i].title;
-            div.appendChild(img);
-            titlediv.appendChild(h4);
-            titlediv.appendChild(p);
-            div.appendChild(titlediv);
-            gallery.appendChild(div);
-            imgCount++;
-            
-        }
-        imgCountDiv.innerHTML = "Total images: " + imgCount;
-        photocount.appendChild(imgCountDiv);
-    }
-    
-    gallery.addEventListener("click", (event) => {
-        //get the closest div that was clicked
-        const div = event.target.closest('.gallery-item');
-        if (div) {
-            fade(event);
-        }
-    });
-    
-    function fade(event) {
-        const item = event.target.closest('.gallery-item'); // Ensure we target the gallery item
-        if (item && !item.isFading) { // Check if a gallery item was indeed clicked and not already fading
-            item.isFading = true; // Mark as fading
-            item.style.opacity = 1;
-            (function fade() {
-                if ((item.style.opacity -= .05) < 0) {
-                    item.style.display = 'none'; // Hide the gallery item
-                    if(item.style.display === 'none') {
-                        if (!item.hasCounted) { // Check if imgCount has been decremented for this item
-                            imgCount--;
-                            imgCountDiv.innerHTML = "Total images: " + imgCount;
-                            item.hasCounted = true; // Mark that imgCount has been decremented for this item
-                        }
-                    }
-                } else {
-                    requestAnimationFrame(fade); // Continue fading
-                }
-            })();
-        }
-    }
-    getData();
-}
-
-
-
 const hamburgerMenu = document.querySelector(".hamburger-menu");
 const nav = document.querySelector(".nav");
 
 hamburgerMenu.addEventListener("click", () => {
     nav.classList.toggle("active")
 });
-
 
