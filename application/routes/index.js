@@ -1,6 +1,7 @@
 var express = require('express');
 const { render } = require('../app');
 var router = express.Router();
+var db = require('../bin/dbloader');
 
 var books = [
   { id: 1, bookTitle: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Fiction", rating: 5, summary: "The Great Gatsby is a novel by American author F. Scott Fitzgerald. The story takes place in 1922, during the Roaring Twenties, a time of prosperity in the United States after World War I. The book received critical acclaim and is generally considered Fitzgerald's best work. It is also widely regarded as a 'Great American Novel' and a literary classic, capturing the essence of an era. The Modern Library named it the second best English-language novel of the 20th century.", tags: ["Fiction", "Classic", "American-Literature"]},
@@ -9,7 +10,6 @@ var books = [
   { id: 4, bookTitle: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Fiction", rating: 5, summary: "The Catcher in the Rye is a novel by J. D. Salinger, partially published in serial form in 1945–1946 and as a novel in 1951. It was originally intended for adults, but is often read by adolescents for its themes of angst and alienation, and as a critique on superficiality in society. It has been translated widely.", tags: ["Fiction", "Classic", "American-Literature"]},
   { id: 5, bookTitle: "The Lord of the Rings", author: "J.R.R. Tolkien", genre: "Fiction", rating: 5, summary: "The Lord of the Rings is an epic high-fantasy novel by English author and scholar J. R. R. Tolkien. Set in Middle-earth, the world at some distant time in the past, the story began as a sequel to Tolkien's 1937 children's book The Hobbit, but eventually developed into a much larger work. It was written in stages between 1937 and 1949, with much of it being created during World War II.", tags: ["Fiction", "Fantasy", "Classic"]},
 ];
-
 
 /* GET home page. */
 router.get('/', function(req, res, next) {

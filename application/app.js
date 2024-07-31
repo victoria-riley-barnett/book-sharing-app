@@ -8,6 +8,8 @@ const Handlebars = require("express-Handlebars");
 const indexRouter = require("./routes/index");
 const usersRouter = require("./routes/users");
 const { title } = require("process");
+//call dbloader to load the database
+require("./bin/dbloader");
 
 const app = express();
 
