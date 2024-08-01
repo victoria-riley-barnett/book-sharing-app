@@ -10,7 +10,7 @@
         <td><a href="/books/{{id}}">{{bookTitle}}</a></td>
         <td><a href="/books/authors/{{author}}">{{author}}</a></td>
         <td>
-{{#each tags}}
+{{#each (splitTags tags)}}
         <span><a href="/../{{this}}">{{this}}</a> </span>
 {{/each}}
         </td>

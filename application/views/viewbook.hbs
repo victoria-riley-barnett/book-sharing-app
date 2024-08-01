@@ -1,15 +1,29 @@
 <div id="bookinfo" class="content">
-      <h2>{{this.curBook.bookTitle}}</h2>
-      <p>Author: {{this.curBook.author}}</p>
-      <p>Genre: {{this.curBook.genre}}</p>
-      <p>Summary/Description: {{this.curBook.summary}}</p>
-      <p>Rating: {{this.curBook.rating}}</p>
-      <button>Read</button>
-      <button>Download</button>
+    <h2>{{this.curBook.bookTitle}}</h2>
+    <p>Author: {{this.curBook.author}}</p>
+    <p>Genre: {{this.curBook.genre}}</p>
+    <p>Summary/Description: {{this.curBook.summary}}</p>
+    <p>Rating: {{this.curBook.rating}}</p>
+    <button>Read</button>
+    <button>Download</button>
+    <form method="POST" action="/books/{{this.curBook.id}}/favorite">
+      <button type="submit">Add to Favorites</button>
+    </form>
+
+    <form method="POST" action="/books/{{this.curBook.id}}/comment">
+      <input type="text" name="comment" placeholder="Comment">
+      <input type="submit" value="Submit">
+    </form>
     <div class="booktags">
     <h3>Tags:</h3>
 {{#each this.curBook.tags}}
   <span class="tag"><a href="/../{{this}}">{{this}}</a></span>
+{{/each}}
+{{#each this.curBook.comments}}
+  <div class="comment">
+    <p>{{this.comment}}</p>
+    <p>{{this.username}}</p>
+  </div>
 {{/each}}
     </div>
 </div>

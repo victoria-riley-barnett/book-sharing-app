@@ -138,3 +138,23 @@ hamburgerMenu.addEventListener("click", () => {
     nav.classList.toggle("active")
 });
 
+async function addToFavorites(bookId) {
+    try {
+      const response = await fetch(`/books/${bookId}/favorite`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'same-origin'
+      });
+  
+      if (response.ok) {
+        alert('Book added to favorites');
+      } else {
+        alert('Failed to add book to favorites');
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('An error occurred');
+    }
+  }

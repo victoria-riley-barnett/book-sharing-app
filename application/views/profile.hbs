@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+    <div class="profile-box">
+        <h1>Welcome, {{user}}</h1>
+        <p>Email: {{email}}</p>
+        <div>
+            <h2>Favorited Books</h2>
+            <ul>
+                {{#each favBooks}}
+                    <li>{{this}}</li>
+                {{/each}}
+            </ul>
+            <h2>Uploaded Books</h2>
+            <ul>
+                {{#each uploadedBooks}}
+                    <li>{{this}}</li>
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

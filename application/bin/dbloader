@@ -14,7 +14,7 @@ function displayWarningMessage(warning) {
 
 async function getConnection() {
   return await mysql.createConnection({
-    host: "localhost",
+    host: "127.0.0.1",
     //TODO make sure to change to the user you want to use
     user: "root", //Your DB username
     //TODO make sure to change to the correct password for your user.
@@ -43,6 +43,8 @@ async function makeUsersTable(connection) {
       username VARCHAR(255) NOT NULL,
       email VARCHAR(255) NOT NULL,
       password VARCHAR(255) NOT NULL,
+      favBooks TEXT,
+      uploadedBooks TEXT,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );`
   );
@@ -59,7 +61,7 @@ async function makeUsersTable(connection) {
 async function makeBooksTable(connection) {
   const [result, _] = await connection.query(
     // Posts Table SQL Goes here
-    `CREATE TABLE IF NOT EXISTS book (
+    `CREATE TABLE IF NOT EXISTS books (
       id INT AUTO_INCREMENT PRIMARY KEY,
       bookTitle VARCHAR(255) NOT NULL,
       author VARCHAR(255) NOT NULL,
@@ -84,12 +86,10 @@ async function makeCommentsTable(connection) {
     // Comments Table SQL Goes here
     ` CREATE TABLE IF NOT EXISTS comment (
       id INT AUTO_INCREMENT PRIMARY KEY,
-      book_id INT NOT NULL,
-      user_id INT NOT NULL,
+      bookId INT NOT NULL,
+      userId INT NOT NULL,
       comment TEXT NOT NULL,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-      FOREIGN KEY (book_id) REFERENCES book(id),
-      FOREIGN KEY (user_id) REFERENCES user(id)
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     `
   );
@@ -119,8 +119,5 @@ async function makeCommentsTable(connection) {
       connection.close();
     }
   }
-  //insert book data using the books array
-
 })();
-
 

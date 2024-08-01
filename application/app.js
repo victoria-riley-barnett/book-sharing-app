@@ -8,8 +8,17 @@ const Handlebars = require("express-Handlebars");
 const indexRouter = require("./routes/index");
 const usersRouter = require("./routes/users");
 const { title } = require("process");
+const session = require("express-session");
 //call dbloader to load the database
 require("./bin/dbloader");
+
+// Helper function to split tags into an array and trim off [] and ""
+const splitTags = function(tags) {
+  if (typeof tags !== "string") {
+    return [];
+  }
+  return tags.split(",").map(tag => tag.trim().replace(/[\[\]"]/g, ''));
+}
 
 const app = express();
 
@@ -20,9 +29,26 @@ app.engine(
     partialsDir: path.join(__dirname, "views/partials"), // where to look for partials
     extname: ".hbs", //expected file extension for Handlebars files
     defaultLayout: "layout", //default layout for app, general template for all pages in app
-    helpers: {}, //adding new helpers to Handlebars for extra functionality
+    helpers: { splitTags }, //adding new helpers to Handlebars for extra functionality
   })
 );
+
+app.use(session({
+  secret: 'user_key',
+  resave: false,
+  saveUninitialized: true,
+  cookie: { secure: false }
+}));
+
+app.get('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) {
+      return res.status(500).send('Failed to logout');
+    }
+    res.clearCookie('connect.sid'); // Adjust the cookie name if different
+    res.status(200).send('Logged out');
+  });
+});
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));

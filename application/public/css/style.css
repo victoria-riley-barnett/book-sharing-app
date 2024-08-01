@@ -234,17 +234,31 @@ li label a {
   padding-top: .5em;
 }
 
+#bookinfo button:hover {
+  text-decoration: underline;
+  color: #FFC7ED;
+}
+
 #return {
 display: block;
 margin: 0 auto;
 }
 
-#light:hover {
-
-}
-
 #light {
 background-color: #304463;
+}
+
+.profile-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  margin: 10px;
+  background-color: #7D8ABC;
+}
+
+.profile-box h1 {
+  color: #FFC7ED;
 }
 
 /*
