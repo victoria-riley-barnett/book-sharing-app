@@ -1,0 +1,14 @@
+{{log this}}
+<div id="bookinfo" class="content">
+    <h2>{{book.bookTitle}}</h2>
+    <p>Author: {{book.author}}</p>
+    <h3>Tags:</h3>
+    {{#each (splitTags book.tags)}}
+        <span class="tag"><a href="/../{{this}}">{{this}}</a></span>
+    {{/each}}
+    <br>
+    <hr>
+    <br>
+    {{#each (breakParagraphs book.content)}}
+        <p>{{this}}</p>
+    {{/each}}

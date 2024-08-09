@@ -17,6 +17,7 @@
     "express-session": "^1.18.0",
     "http-errors": "~1.6.3",
     "http-express": "^0.0.7",
+    "lorem-ipsum": "^2.0.8",
     "morgan": "~1.9.1",
     "mysql2": "^2.3.2",
     "serve-favicon": "^2.5.0"

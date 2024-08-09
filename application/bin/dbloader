@@ -69,6 +69,7 @@ async function makeBooksTable(connection) {
       rating INT NOT NULL,
       summary TEXT NOT NULL,
       tags TEXT NOT NULL,
+      content TEXT,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
     `

@@ -20,6 +20,18 @@ const splitTags = function(tags) {
   return tags.split(",").map(tag => tag.trim().replace(/[\[\]"]/g, ''));
 }
 
+const breakParagraphs = function(text) {
+  if (typeof text !== "string") {
+    return [];
+  }
+
+  //create an array of paragraphs
+  const paragraphs = text.split("\n");
+  //return the array of paragraphs
+  return paragraphs;
+}
+
+
 const app = express();
 
 app.engine(
@@ -29,7 +41,7 @@ app.engine(
     partialsDir: path.join(__dirname, "views/partials"), // where to look for partials
     extname: ".hbs", //expected file extension for Handlebars files
     defaultLayout: "layout", //default layout for app, general template for all pages in app
-    helpers: { splitTags }, //adding new helpers to Handlebars for extra functionality
+    helpers: { splitTags, breakParagraphs }, //adding new helpers to Handlebars for extra functionality
   })
 );
 
@@ -49,6 +61,19 @@ app.get('/logout', (req, res) => {
     res.status(200).send('Logged out');
   });
 });
+
+app.get("/download/:filename", (req, res) => {    const filePath = __dirname + "/public/assets/" + req.params.filename;    res.download(
+  filePath, 
+  "downloaded-book.txt", // Remember to include file extension
+  (err) => {            if (err) {
+          res.send({
+              error : err,
+              msg   : "Problem downloading the file"
+          })
+      }    });
+});
+
+app.listen( 3001, () => console.log("Server listening to port " + 3001))
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));

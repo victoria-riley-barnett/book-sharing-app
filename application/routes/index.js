@@ -5,6 +5,8 @@ const { connect } = require('.');
 const mysql = require('mysql2/promise');
 const { get } = require('.');
 const bcrypt = require('bcrypt');
+const LoremIpsum = require("lorem-ipsum").LoremIpsum;
+
 
 
 var books = [
@@ -23,7 +25,6 @@ async function getConnection(){
     database: "dev"
   });
 }
-
 
 async function insertBooks(books){
   const conn = await getConnection();
@@ -45,6 +46,74 @@ async function getBooks(){
   conn.end();
   return rows;
 }
+
+async function getFavorites(username){
+  const conn = await getConnection();
+  const [rows, fields] = await conn.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
+
+  
+
+  //pass an object with ID and title
+  let favBooksTable = [];
+  if (rows[0].favBooks !== null) {
+    const favBooks = rows[0].favBooks.split(",");
+    for (let i = 0; i < favBooks.length; i++) {
+      const [rows, fields] = await conn.execute('SELECT id, bookTitle FROM books WHERE id = ?', [favBooks[i]]);
+      favBooksTable.push({ id: rows[0].id, bookTitle: rows[0].bookTitle });
+    }
+  }
+  conn.end();
+  return favBooksTable;
+}
+
+async function fillContent(){
+  //fill content field with lorem ipsum
+  const conn = await getConnection();
+  const [rows, fields] = await conn.execute('SELECT * FROM books');
+
+  const lorem = new LoremIpsum({
+    sentencesPerParagraph: {
+      max: 8,
+      min: 4
+    },
+    wordsPerSentence: {
+      max: 16,
+      min: 4
+    }
+  });
+  for (let i = 0; i < rows.length; i++) {
+    await conn.execute('UPDATE books SET content = ? WHERE id = ?', [lorem.generateParagraphs(100), rows[i].id]);
+  }
+  conn.end();
+}
+
+fillContent();
+
+//generate a new .txt file for each book and place it in the public/assets folder
+async function generateFiles(){
+  const conn = await getConnection();
+  const [rows, fields] = await conn.execute('SELECT * FROM books');
+
+  for (let i = 0; i < rows.length; i++) {
+    const fs = require('fs');
+    const path = require('path');
+    const filePath = path.join(__dirname, `../public/assets/${rows[i].id}.txt`);
+    const title = rows[i].bookTitle;
+    const author = rows[i].author;
+    fs.writeFile(filePath, `Title: ${title}\nAuthor: ${author}\n\n${rows[i].content}`, (err) => {
+      if (err) {
+        console.error(err);
+        return;
+      }
+    }
+    );
+  
+  }
+  conn.end();
+}
+
+generateFiles();
+
 
 
 /* GET home page. */
@@ -169,13 +238,16 @@ router.get('/profile', async function(req, res, next) {
     await connection.query('USE dev');
     const [rows] = await connection.execute('SELECT username, email FROM user WHERE username = ?', [username]);
 
+
     if (rows.length === 0) {
       return res.status(404).send("User not found.");
     }
 
-    const user = rows[0];
-    res.render('profile', { username: user.username, email: user.email, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
-    console.log(req.session.isLoggedIn);
+    getFavorites(username).then((favBooks) => {
+      res.render('profile', { username: rows[0].username, email: rows[0].email, favBooks: favBooks, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+    }
+    );
+
   } catch (error) {
     console.log(error);
     res.status(500).send("Internal Server Error");
@@ -221,16 +293,14 @@ router.get('/profile', async function(req, res, next) {
       return res.status(404).send("User not found.");
     }
 
-    const user = rows[0];
-    res.render('profile', { username: user.username, email: user.email, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
-    console.log(req.session.isLoggedIn);
+    getFavorites(username).then((favBooks) => {
+      res.render('profile', { username: rows[0].username, email: rows[0].email, favBooks: favBooks, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+    }
+    );
+
   } catch (error) {
     console.log(error);
     res.status(500).send("Internal Server Error");
-  } finally {
-    if (connection) {
-      await connection.end();
-    }
   }
 });
 
@@ -247,38 +317,26 @@ router.get('/uploadbook', function(req, res, next) {
   res.render('uploadbook', { title: 'Upload Book', name:"Upload Book", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
 });
 
-router.get(`/books/:id`, function(req, res, next) {
+router.get(`/books/:id`, async function(req, res, next) {
   var bookId = req.params.id;
-  res.render('viewbook', {curBook : books.find(book => book.id == bookId), isLoggedIn: req.session.isLoggedIn, user: req.session.username, userId: req.session.userId});
-});
-
-/* need sessions
-router.post('/books/:id/comment', async (req, res) => {
-  const bookId = req.params.id;
-  const comment = req.body.comment;
-  //const username = req.session.username; // Assuming the username is stored in the session
-
-  if (!comment || !username) {
-    return res.status(400).send('Comment and username are required');
-  }
-
   let connection = null;
   try {
     connection = await getConnection();
     await connection.query('USE dev');
-    const query = 'INSERT INTO comments (book_id, username, comment) VALUES (?, ?, ?)';
-    await connection.query(query, [bookId, username, comment]);
-    res.redirect(`/books/${bookId}`);
-  } catch (error) {
-    console.error(error);
-    res.status(500).send('Internal Server Error');
-  } finally {
+    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [bookId]);
+    res.render('viewbook', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+  }
+  catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  }
+  finally {
     if (connection) {
       await connection.end();
     }
   }
 });
-*/
+
 
 router.get('/:tags', async function(req, res, next) {
   var tag = req.params.tags;
@@ -302,39 +360,43 @@ router.get('/:tags', async function(req, res, next) {
   }
 });
 
-router.post('/books/:id/favorite', async function(req, res, next) {
-  if (!req.session.userId) {
-    return res.status(401).send('Unauthorized');
+router.post('/books/favorite/:id', async function(req, res, next) {
+  if (!req.session.isLoggedIn) {
+    // Redirect to login page
+    return res.redirect('/login');
   }
+
+  const bookId = req.params.id;
+  const username = req.session.username;
 
   let connection = null;
+
   try {
-    connection = await pool.getConnection();
-    const [user] = await connection.query('SELECT favBooks FROM users WHERE id = ?', [req.session.userId]);
+    connection = await getConnection();
+    await connection.query('USE dev');
+    const [rows] = await connection.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
+    const favBooks = rows[0].favBooks;
 
-    if (!user.length) {
-      return res.status(404).send('User not found');
+    if (favBooks === null) {
+      await connection.execute('UPDATE user SET favBooks = ? WHERE username = ?', [bookId, username]);
+    }
+    else {
+      await connection.execute('UPDATE user SET favBooks = ? WHERE username = ?', [`${favBooks},${bookId}`, username]);
     }
 
-    const bookId = req.params.id;
-    let favoritedBooks = user[0].favBooks ? user[0].favBooks.split(',') : [];
-
-    if (!favoritedBooks.includes(bookId)) {
-      favoritedBooks.push(bookId);
-      await connection.query('UPDATE users SET favBooks = ? WHERE id = ?', [favoritedBooks.join(','), req.session.userId]);
-    }
-
-    res.status(200).send('Book added to favorites');
-  } catch (error) {
+    res.redirect(`/books/${bookId}`);
+  }
+  catch (error) {
     console.log(error);
     res.status(500).send("Internal Server Error");
-  } finally {
+  }
+  finally {
     if (connection) {
-      await connection.release();
+      await connection.end();
     }
   }
-});
-
+}
+);
 
 router.get('/books/authors/:author', async function(req, res, next) {
   var author = req.params.author;
@@ -356,5 +418,44 @@ router.get('/books/authors/:author', async function(req, res, next) {
     }
   }
 });
+
+router.post('/books/read/:id', async function(req, res, next) {
+
+  let connection = null;
+  try {
+    connection = await getConnection();
+    await connection.query('USE dev');
+    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
+    res.render('read', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  }
+  finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
+}
+);
+
+router.post('/books/download/:id', async function(req, res, next) {
+  let connection = null;
+  try {
+    connection = await getConnection();
+    await connection.query('USE dev');
+    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
+    res.render('download', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  }
+  finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
+}
+);
 
 module.exports = router;

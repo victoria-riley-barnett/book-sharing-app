@@ -326,6 +326,19 @@ background-color: #304463;
   margin: 0;
 }
 
+.buttons {
+  display: flex;
+  flex-direction: row;
+  width: 20%;
+  align-items: center;
+  justify-content: space-around;
+  margin-left: 50px;
+}
+
+.buttons input {
+  padding: 10px;
+}
+
 @media (max-width: 700px) {
   .nav-container .logo{
     font-size: 1.2rem;
