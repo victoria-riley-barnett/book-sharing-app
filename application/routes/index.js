@@ -6,6 +6,7 @@ const mysql = require('mysql2/promise');
 const { get } = require('.');
 const bcrypt = require('bcrypt');
 const LoremIpsum = require("lorem-ipsum").LoremIpsum;
+const multer = require('multer');
 
 
 
@@ -114,6 +115,16 @@ async function generateFiles(){
 
 generateFiles();
 
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'public/assets')
+  },
+  filename: function (req, file, cb) {
+    cb(null, file.fieldname + '-' + Date.now())
+  }
+})
+
+const upload = multer({ storage: storage });
 
 
 /* GET home page. */
@@ -251,7 +262,13 @@ router.get('/profile', async function(req, res, next) {
   } catch (error) {
     console.log(error);
     res.status(500).send("Internal Server Error");
-  } finally {/* GET home page. */
+  } finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
+});
+
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'Home', name: "OpenBookReader", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
 });
@@ -307,15 +324,7 @@ router.get('/profile', async function(req, res, next) {
 router.get('/uploadbook', function(req, res, next) {
   res.render('uploadbook', { title: 'Upload Book', name: "Upload Book", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
 });
-    if (connection) {
-      await connection.end();
-    }
-  }
-});
 
-router.get('/uploadbook', function(req, res, next) {
-  res.render('uploadbook', { title: 'Upload Book', name:"Upload Book", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
-});
 
 router.get(`/books/:id`, async function(req, res, next) {
   var bookId = req.params.id;
@@ -457,5 +466,36 @@ router.post('/books/download/:id', async function(req, res, next) {
   }
 }
 );
+
+router.post('/uploadbook', upload.single('file'), async function(req, res, next) {
+  let connection = null;
+  try {
+    connection = await getConnection();
+    await connection.query('USE dev');
+    
+    const { bookTitle, author, genre, rating, description, tags} = req.body;
+    const filePath = req.file ? req.file.path : null;
+
+    // Log the values to debug
+    console.log({ bookTitle, author, genre, rating, description, tags });
+
+    // Check for undefined values and bookTitle handle them
+    if (!bookTitle || !author || !genre) {
+      throw new Error('Missing required fields');
+    }
+
+    // Insert book details into the database
+    await connection.execute('INSERT INTO books (bookTitle, author, genre, rating, summary, tags) VALUES (?, ?, ?, ?, ?, ?)', [bookTitle, author, genre, rating, description, tags]);
+    
+    res.redirect('/books');
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  } finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
+});
 
 module.exports = router;
