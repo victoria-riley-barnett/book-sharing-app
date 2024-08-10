@@ -28,7 +28,7 @@ async function getConnection() {
 async function makeDatabase(connection) {
   //TODO make sure to change yourdbnamehere
   const [result, _] = await connection.query(
-    "CREATE DATABASE IF NOT EXISTS dev;"
+    `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME};`
   );
   if (result && result.warningStatus > 0) {
     const [warningResult, _] = await connection.query("SHOW WARNINGS");
@@ -111,7 +111,7 @@ async function makeCommentsTable(connection) {
     connection = await getConnection();
     await makeDatabase(connection); // make DB
     //TODO make sure to change yourdbnamehere
-    await connection.query("USE dev"); // set new DB to the current DB
+    await connection.query(`USE ${process.env.DB_NAME}`); // set new DB to the current DB
     await makeUsersTable(connection); // try to make user table
     await makeBooksTable(connection); // try to make posts table
     await makeCommentsTable(connection); // try to make comments table

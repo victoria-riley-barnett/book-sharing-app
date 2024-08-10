@@ -121,6 +121,7 @@ footer {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
   width: 80%;
   margin: 0 auto;
 }
@@ -317,6 +318,19 @@ background-color: #304463;
   margin: 10px;
 }
 
+.input {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.check {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 20%;
+}
+
 .gallery-title {
   width: 200px;
   text-align: center;
@@ -327,16 +341,16 @@ background-color: #304463;
 }
 
 .buttons {
-  display: flex;
+  display: inline-flex;
   flex-direction: row;
-  width: 20%;
+  justify-content: space-between;
+  margin: 5px;
   align-items: center;
-  justify-content: space-around;
-  margin-left: 50px;
 }
 
 .buttons input {
   padding: 10px;
+  margin-left: 0 auto;
 }
 
 #loginbox aside {

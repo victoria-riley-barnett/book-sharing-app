@@ -18,6 +18,9 @@ var books = [
   { id: 3, bookTitle: "1984", author: "George Orwell", genre: "Fiction", rating: 5, summary: "1984 is a dystopian social science fiction novel by English novelist George Orwell. It was published on 8 June 1949 by Secker & Warburg as Orwell's ninth and final book completed in his lifetime. Thematically, Nineteen Eighty-Four centres on the consequences of totalitarianism, mass surveillance, and repressive regimentation of persons and behaviours within society.", tags: ["Fiction", "Dystopian", "Classic"]},
   { id: 4, bookTitle: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Fiction", rating: 5, summary: "The Catcher in the Rye is a novel by J. D. Salinger, partially published in serial form in 1945–1946 and as a novel in 1951. It was originally intended for adults, but is often read by adolescents for its themes of angst and alienation, and as a critique on superficiality in society. It has been translated widely.", tags: ["Fiction", "Classic", "American-Literature"]},
   { id: 5, bookTitle: "The Lord of the Rings", author: "J.R.R. Tolkien", genre: "Fiction", rating: 5, summary: "The Lord of the Rings is an epic high-fantasy novel by English author and scholar J. R. R. Tolkien. Set in Middle-earth, the world at some distant time in the past, the story began as a sequel to Tolkien's 1937 children's book The Hobbit, but eventually developed into a much larger work. It was written in stages between 1937 and 1949, with much of it being created during World War II.", tags: ["Fiction", "Fantasy", "Classic"]},
+  { id: 6, bookTitle: "Pride and Prejudice", author: "Jane Austen", genre: "Fiction", rating: 5, summary: "Pride and Prejudice is a romantic novel of manners written by Jane Austen in 1813. The novel follows the character development of Elizabeth Bennet, the dynamic protagonist of the book who learns about the repercussions of hasty judgments and comes to appreciate the difference between superficial goodness and actual goodness. Its humour lies in its honest depiction of manners, education, marriage, and money during the Regency era in Great Britain.", tags: ["Fiction", "Classic", "Romance"]},
+  { id: 7, bookTitle: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fiction", rating: 5, summary: "The Hobbit, or There and Back Again is a children's fantasy novel by English author J. R. R. Tolkien. It was published on 21 September 1937 to wide critical acclaim, being nominated for the Carnegie Medal and awarded a prize from the New York Herald Tribune for best juvenile fiction. The book remains popular and is recognized as a classic in children's literature.", tags: ["Fiction", "Fantasy", "Classic"]},
+  { id: 8, bookTitle: "Dune", author: "Frank Herbert", genre: "Fiction", rating: 5, summary: "Dune is a 1965 science fiction novel by American author Frank Herbert, originally published as two separate serials in Analog magazine. It tied with Roger Zelazny's This Immortal for the Hugo Award in 1966, and it won the inaugural Nebula Award for Best Novel. It is the first installment of the Dune saga; in 2003, it was cited as the world's best-selling science fiction novel.", tags: ["Fiction", "Science-Fiction", "Classic"]}
 ];
 
 async function getConnection(){
@@ -152,7 +155,7 @@ const upload = multer({ storage: storage });
 
 async function getComments(bookId){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT * FROM comment WHERE bookId = ?', [bookId]);
+  const [rows, fields] = await conn.execute('SELECT * FROM comment WHERE bookId = ? ORDER BY created_at ASC', [bookId]);
   conn.end();
   return rows;
 }
@@ -178,7 +181,7 @@ router.get('/books', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const booksTable = await getBooks();
     res.render('books', { title: 'Books', name:"Books", books: booksTable, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
@@ -226,7 +229,7 @@ router.post('/registration', async function(req, res, next) {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     await connection.execute('INSERT INTO user (username, password, email, favBooks, uploadedBooks) VALUES (?, ?, ?, ?, ?)', [username, hashedPassword, email, null, null]);
     res.redirect('/login');
   } catch (error) {
@@ -248,7 +251,7 @@ router.post('/login', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows] = await connection.execute('SELECT * FROM user WHERE username = ?', [username]);
 
     if (rows.length === 0) {
@@ -306,7 +309,7 @@ router.get('/profile', async function(req, res, next) {
   try {
     const username = req.query.user;
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows] = await connection.execute('SELECT username, email FROM user WHERE username = ?', [username]);
 
 
@@ -344,7 +347,7 @@ router.get('/books', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const booksTable = await getBooks();
     res.render('books', { title: 'Books', name: "Books", books: booksTable, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
@@ -366,7 +369,7 @@ router.get('/profile', async function(req, res, next) {
   try {
     const username = req.query.user;
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows] = await connection.execute('SELECT username, email FROM user WHERE username = ?', [username]);
 
     if (rows.length === 0) {
@@ -394,7 +397,7 @@ router.get(`/books/:id`, async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [bookId]);
     const comments = await getComments(bookId);
     res.render('viewbook', { title: rows[0].bookTitle, book: rows[0], comments: comments, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
@@ -411,7 +414,7 @@ router.get(`/books/:id`, async function(req, res, next) {
 });
 
 
-router.get('/:tags', async function(req, res, next) {
+router.get('/books/tags/:tags', async function(req, res, next) {
   var tag = req.params.tags;
   var formattedTag = `%${tag}%`;
   //res.render('tags', { title: tag, name: tag, books: filteredBooks });
@@ -419,7 +422,7 @@ router.get('/:tags', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows, fields] = await connection.execute('SELECT * FROM books WHERE tags LIKE ?', [formattedTag]);
     res.render('tags', { title: tag, name: tag, books: rows });
   } catch (error) {
@@ -446,7 +449,7 @@ router.post('/books/favorite/:id', async function(req, res, next) {
 
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows] = await connection.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
     const favBooks = rows[0].favBooks;
 
@@ -484,7 +487,7 @@ router.post('/books/unfavorite/:id', async function(req, res, next) {
 
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows] = await connection.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
     const favBooks = rows[0].favBooks;
 
@@ -522,7 +525,7 @@ router.get('/books/authors/:author', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows, fields] = await connection.execute('SELECT * FROM books WHERE author LIKE ?', [formattedAuthor]);
     res.render('author', { title: author, name: author, books: rows, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
@@ -541,7 +544,7 @@ router.post('/books/read/:id', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
     res.render('read', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
@@ -560,7 +563,7 @@ router.post('/books/download/:id', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
     res.render('download', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
@@ -579,7 +582,7 @@ router.post('/uploadbook', upload.single('file'), async function(req, res, next)
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     
     const { bookTitle, author, genre, rating, description, tags } = req.body;
     const filePath = req.file ? req.file.path : null;
@@ -621,7 +624,7 @@ router.post('/books/comments/:id', async function(req, res, next) {
   let connection = null;
   try {
     connection = await getConnection();
-    await connection.query('USE dev');
+    await connection.query(`USE ${process.env.DB_NAME}`);
     const { comment } = req.body;
 
     //generate new comment id
@@ -643,5 +646,45 @@ router.post('/books/comments/:id', async function(req, res, next) {
   }
 }
 );
+
+router.get('/search', async function(req, res, next) {
+  const { query } = req.query;
+
+  if (!query) {
+    req.flash('error', 'Please enter a search query');
+    return res.redirect('/books');
+  }
+
+  let connection = null;
+  try {
+    connection = await getConnection();
+    await connection.query(`USE ${process.env.DB_NAME}`);
+    var [rows] = await connection.execute('SELECT * FROM books WHERE bookTitle LIKE ?', [`%${query}%`]);
+
+    if (!rows || rows.length === 0) {
+      var [rows] = await connection.execute('SELECT * FROM books WHERE author LIKE ?', [`%${query}%`]);
+    } else if (!rows || rows.length === 0) {
+      var [rows] = await connection.execute('SELECT * FROM books WHERE tags LIKE ?', [`%${query}%`]);
+    } else {
+      req.flash('error', 'No results found');
+      return res.redirect('/books');
+    }
+
+    if (!rows || rows.length === 0) {
+      req.flash('error', 'No results found');
+      return res.redirect('/books');
+    }
+
+    res.render('books', { title: 'Search Results', name: 'Search Results', books: rows, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  } finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
+});
+
 
 module.exports = router;

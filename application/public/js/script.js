@@ -132,10 +132,10 @@ if (form) {
 }
 
 const hamburgerMenu = document.querySelector(".hamburger-menu");
-const nav = document.querySelector(".nav");
+const dotnav = document.querySelector(".nav");
 
 hamburgerMenu.addEventListener("click", () => {
-    nav.classList.toggle("active")
+    dotnav.classList.toggle("active")
 });
 
 async function addToFavorites(bookId) {
@@ -159,17 +159,17 @@ async function addToFavorites(bookId) {
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function() {
-    const flashMessage = document.getElementById('flash-message');
-    
-    if (flashMessage) {
+document.addEventListener('DOMContentLoaded', function() {
+  const flashMessage = document.getElementById('flash-message');
+  
+  if (flashMessage) {
+    setTimeout(function() {
+      flashMessage.style.transition = 'opacity 0.5s ease';
+      flashMessage.style.opacity = '0';
+      
       setTimeout(function() {
-        flashMessage.style.transition = 'opacity 0.5s ease';
-        flashMessage.style.opacity = '0';
-        
-        setTimeout(function() {
-          flashMessage.style.display = 'none';
-        }, 500); // Match the duration of the transition
-      }, 2000); // 4 seconds delay
-    }
-  });
+        flashMessage.style.display = 'none';
+      }, 500); // Match the duration of the transition
+    }, 2000); // 2 seconds delay
+  }
+});

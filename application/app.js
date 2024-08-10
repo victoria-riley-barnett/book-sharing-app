@@ -42,6 +42,13 @@ const notEmpty = function(obj) {
   return obj && obj.constructor === Object && Object.keys(obj).length > 0;
 }
 
+const formatDate = function(dateTimeString) {
+  return new Date(dateTimeString).toLocaleString("en-us",{
+    dateStyle: "short",
+    timeStyle: "short"
+  });
+  }
+
 const app = express();
 
 const sessionStore = new MySQLStore({}, require('./conf/database'));
@@ -56,7 +63,8 @@ app.engine(
     helpers: { splitTags: splitTags,
       breakParagraphs: breakParagraphs,
       ifEquals: ifEquals,
-      notEmpty: notEmpty
+      notEmpty: notEmpty,
+      formatDate: formatDate
     } //adding new helpers to Handlebars for extra functionality
   })
 );
@@ -86,7 +94,7 @@ app.get('/logout', (req, res) => {
 
 app.get("/download/:filename", (req, res) => {    const filePath = __dirname + "/public/assets/" + req.params.filename;    res.download(
   filePath, 
-  "downloaded-book.txt", // Remember to include file extension
+  "downloaded-book.txt",
   (err) => {            if (err) {
           res.send({
               error : err,
