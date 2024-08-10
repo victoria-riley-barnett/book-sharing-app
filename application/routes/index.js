@@ -74,6 +74,8 @@ async function getFavorites(username){
 }
 
 async function getUploadedBooks(username){
+
+  //query the database for the user's uploaded books
   const conn = await getConnection();
   const [rows] = await conn.execute('SELECT uploadedBooks FROM user WHERE username = ?', [username]);
   let uploadedBooksTable = [];
@@ -83,7 +85,6 @@ async function getUploadedBooks(username){
       const [rows] = await conn.execute('SELECT id, bookTitle FROM books WHERE bookTitle = ?', [uploadedBooks[i]]);
       uploadedBooksTable.push({ id: rows[0].id, bookTitle: rows[0].bookTitle });
     }
-
   }
   conn.end();
   return uploadedBooksTable;
@@ -155,11 +156,33 @@ async function getComments(bookId){
   return rows;
 }
 
+async function getLatestBooks(){
+  const conn = await getConnection();
+  const [rows] = await conn.execute('SELECT * FROM books ORDER BY created_at DESC LIMIT 3');
+  conn.end();
+  return rows;
+}
+
 
 /* GET home page. */
-router.get('/', function(req, res, next) {
+router.get('/', async function(req, res, next) {
   req.flash('info', 'Welcome to OpenBookReader!');
-  res.render('index', { title: 'Home', name:"OpenBookReader", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
+
+  let connection = null;
+  try {
+    connection = await getConnection();
+    await connection.query(`USE ${process.env.DB_NAME}`);
+    const booksTable = await getLatestBooks();
+    res.render('index', { title: 'Home', name:"OpenBookReader", isLoggedIn: req.session.isLoggedIn, user: req.session.username, books: booksTable });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Internal Server Error");
+  }
+  finally {
+    if (connection) {
+      await connection.end();
+    }
+  }
 });
 
 router.get('/index', function(req, res, next ) {
@@ -495,6 +518,10 @@ router.post('/books/unfavorite/:id', async function(req, res, next) {
 
     const newFavBooks = favBooksArray.join(",");
     await connection.execute('UPDATE user SET favBooks = ? WHERE username = ?', [newFavBooks, username]);
+    //set favBooks to null if empty
+    if (newFavBooks === "") {
+      await connection.execute('UPDATE user SET favBooks = ? WHERE username = ?', [null, username]);
+    }
 
     res.redirect(`/books/${bookId}`);
   }
@@ -579,7 +606,7 @@ router.post('/uploadbook', upload.single('file'), async function(req, res, next)
     const filePath = req.file ? req.file.path : null;
     const content = filePath ? fs.readFileSync(filePath, 'utf8') : null;
 
-    if (!bookTitle || !author || !genre) {
+    if (!bookTitle || !author || !tags ) {
       throw new Error('Missing required fields');
     }
 
@@ -640,16 +667,10 @@ router.get('/search', async function(req, res, next) {
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    var [rows] = await connection.execute('SELECT * FROM books WHERE bookTitle LIKE ?', [`%${query}%`]);
+    //search for books, then authors, then tags
+    const [rows] = await connection.execute('SELECT * FROM books WHERE bookTitle LIKE ? OR author LIKE ? OR tags LIKE ?', [`%${query}%`, `%${query}%`, `%${query}%`]);
 
-    if (!rows || rows.length === 0) {
-      var [rows] = await connection.execute('SELECT * FROM books WHERE author LIKE ?', [`%${query}%`]);
-    } else if (!rows || rows.length === 0) {
-      var [rows] = await connection.execute('SELECT * FROM books WHERE tags LIKE ?', [`%${query}%`]);
-    } else {
-      req.flash('error', 'No results found');
-      return res.redirect('/books');
-    }
+
 
     if (!rows || rows.length === 0) {
       req.flash('error', 'No results found');

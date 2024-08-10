@@ -11,6 +11,7 @@ const { title } = require("process");
 const session = require("express-session");
 const MySQLStore = require('express-mysql-session')(session);
 const flash = require('express-flash');
+const fs = require("fs");
 require("./bin/dbloader");
 
 // Helper function to split tags into an array and trim off [] and ""
@@ -87,17 +88,29 @@ app.get('/logout', (req, res) => {
   });
 });
 
-app.get("/download/:filename", (req, res) => {    const filePath = __dirname + "/public/assets/" + req.params.filename;    res.download(
-  filePath, 
-  "downloaded-book.txt",
-  (err) => {            if (err) {
-          res.send({
-              error : err,
-              msg   : "Problem downloading the file"
-          })
-      }    });
+app.get("/download/:filename", (req, res) => {
+  const filePath = path.join(__dirname, "public", "assets", req.params.filename);
+
+  fs.access(filePath, fs.constants.F_OK, (err) => {
+    if (err) {
+      return res.status(404).send({
+        error: err,
+        msg: "File not found"
+      });
+    }
+
+    res.download(filePath, "downloaded-book.txt", (err) => {
+      if (err) {
+        return res.status(500).send({
+          error: err,
+          msg: "Problem downloading the file"
+        });
+      }
+    });
+  });
 });
 
+app.listen( process.env.LISTEN_PORT, () => console.log("Server listening to port " + process.env.LISTEN_PORT))
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));
