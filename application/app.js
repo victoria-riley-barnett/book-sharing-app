@@ -11,8 +11,6 @@ const { title } = require("process");
 const session = require("express-session");
 const MySQLStore = require('express-mysql-session')(session);
 const flash = require('express-flash');
-
-//call dbloader to load the database
 require("./bin/dbloader");
 
 // Helper function to split tags into an array and trim off [] and ""
@@ -27,10 +25,7 @@ const breakParagraphs = function(text) {
   if (typeof text !== "string") {
     return [];
   }
-
-  //create an array of paragraphs
   const paragraphs = text.split("\n");
-  //return the array of paragraphs
   return paragraphs;
 }
 
@@ -65,7 +60,7 @@ app.engine(
       ifEquals: ifEquals,
       notEmpty: notEmpty,
       formatDate: formatDate
-    } //adding new helpers to Handlebars for extra functionality
+    } //adding new helpers to Handlebars
   })
 );
 
@@ -103,7 +98,6 @@ app.get("/download/:filename", (req, res) => {    const filePath = __dirname + "
       }    });
 });
 
-app.listen( process.env.LISTEN_PORT, () => console.log("Server listening to port " + process.env.LISTEN_PORT))
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));

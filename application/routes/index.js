@@ -22,6 +22,7 @@ var books = [
   { id: 7, bookTitle: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fiction", rating: 5, summary: "The Hobbit, or There and Back Again is a children's fantasy novel by English author J. R. R. Tolkien. It was published on 21 September 1937 to wide critical acclaim, being nominated for the Carnegie Medal and awarded a prize from the New York Herald Tribune for best juvenile fiction. The book remains popular and is recognized as a classic in children's literature.", tags: ["Fiction", "Fantasy", "Classic"]},
   { id: 8, bookTitle: "Dune", author: "Frank Herbert", genre: "Fiction", rating: 5, summary: "Dune is a 1965 science fiction novel by American author Frank Herbert, originally published as two separate serials in Analog magazine. It tied with Roger Zelazny's This Immortal for the Hugo Award in 1966, and it won the inaugural Nebula Award for Best Novel. It is the first installment of the Dune saga; in 2003, it was cited as the world's best-selling science fiction novel.", tags: ["Fiction", "Science-Fiction", "Classic"]}
 ];
+//this isn't used in the frontend, it's only loaded into db in insertBooks() - I switch to booksTable as the name for db books.
 
 async function getConnection(){
   return await mysql.createConnection({
@@ -40,7 +41,7 @@ async function insertBooks(books){
   const conn = await getConnection();
   for (let i = 0; i < books.length; i++) {
     //if not in database, insert
-    const [rows, fields] = await conn.execute('SELECT * FROM books WHERE bookTitle = ?', [books[i].bookTitle]);
+    const [rows] = await conn.execute('SELECT * FROM books WHERE bookTitle = ?', [books[i].bookTitle]);
     if (rows.length === 0) {
       await conn.execute('INSERT INTO books (bookTitle, author, genre, rating, summary, tags) VALUES (?, ?, ?, ?, ?, ?)', [books[i].bookTitle, books[i].author, books[i].genre, books[i].rating, books[i].summary, books[i].tags]);
     }
@@ -52,23 +53,19 @@ insertBooks(books);
 
 async function getBooks(){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT * FROM books');
+  const [rows] = await conn.execute('SELECT * FROM books');
   conn.end();
   return rows;
 }
 
 async function getFavorites(username){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
-
-  
-
-  //pass an object with ID and title
+  const [rows] = await conn.execute('SELECT favBooks FROM user WHERE username = ?', [username]);
   let favBooksTable = [];
   if (rows[0].favBooks !== null) {
     const favBooks = rows[0].favBooks.split(",");
     for (let i = 0; i < favBooks.length; i++) {
-      const [rows, fields] = await conn.execute('SELECT id, bookTitle FROM books WHERE id = ?', [favBooks[i]]);
+      const [rows] = await conn.execute('SELECT id, bookTitle FROM books WHERE id = ?', [favBooks[i]]);
       favBooksTable.push({ id: rows[0].id, bookTitle: rows[0].bookTitle });
     }
   }
@@ -78,14 +75,12 @@ async function getFavorites(username){
 
 async function getUploadedBooks(username){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT uploadedBooks FROM user WHERE username = ?', [username]);
-
-  //pass an object with ID and title
+  const [rows] = await conn.execute('SELECT uploadedBooks FROM user WHERE username = ?', [username]);
   let uploadedBooksTable = [];
   if (rows[0].uploadedBooks !== null) {
     const uploadedBooks = rows[0].uploadedBooks.split(",");
     for (let i = 0; i < uploadedBooks.length; i++) {
-      const [rows, fields] = await conn.execute('SELECT id, bookTitle FROM books WHERE bookTitle = ?', [uploadedBooks[i]]);
+      const [rows] = await conn.execute('SELECT id, bookTitle FROM books WHERE bookTitle = ?', [uploadedBooks[i]]);
       uploadedBooksTable.push({ id: rows[0].id, bookTitle: rows[0].bookTitle });
     }
 
@@ -97,7 +92,7 @@ async function getUploadedBooks(username){
 async function fillContent(){
   //fill content field with lorem ipsum
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT * FROM books');
+  const [rows] = await conn.execute('SELECT * FROM books');
 
   const lorem = new LoremIpsum({
     sentencesPerParagraph: {
@@ -120,7 +115,7 @@ fillContent();
 //generate a new .txt file for each book and place it in the public/assets folder
 async function generateFiles(){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT * FROM books');
+  const [rows] = await conn.execute('SELECT * FROM books');
 
   for (let i = 0; i < rows.length; i++) {
     const fs = require('fs');
@@ -155,7 +150,7 @@ const upload = multer({ storage: storage });
 
 async function getComments(bookId){
   const conn = await getConnection();
-  const [rows, fields] = await conn.execute('SELECT * FROM comment WHERE bookId = ? ORDER BY created_at ASC', [bookId]);
+  const [rows] = await conn.execute('SELECT * FROM comment WHERE bookId = ? ORDER BY created_at ASC', [bookId]);
   conn.end();
   return rows;
 }
@@ -398,7 +393,7 @@ router.get(`/books/:id`, async function(req, res, next) {
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [bookId]);
+    const [rows] = await connection.execute('SELECT * FROM books WHERE id = ?', [bookId]);
     const comments = await getComments(bookId);
     res.render('viewbook', { title: rows[0].bookTitle, book: rows[0], comments: comments, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   }
@@ -417,13 +412,11 @@ router.get(`/books/:id`, async function(req, res, next) {
 router.get('/books/tags/:tags', async function(req, res, next) {
   var tag = req.params.tags;
   var formattedTag = `%${tag}%`;
-  //res.render('tags', { title: tag, name: tag, books: filteredBooks });
-  //using the database
   let connection = null;
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE tags LIKE ?', [formattedTag]);
+    const [rows] = await connection.execute('SELECT * FROM books WHERE tags LIKE ?', [formattedTag]);
     res.render('tags', { title: tag, name: tag, books: rows });
   } catch (error) {
     console.log(error);
@@ -476,7 +469,6 @@ router.post('/books/favorite/:id', async function(req, res, next) {
 
 router.post('/books/unfavorite/:id', async function(req, res, next) {
   if (!req.session.isLoggedIn) {
-    // Redirect to login page
     return res.redirect('/login');
   }
 
@@ -526,7 +518,7 @@ router.get('/books/authors/:author', async function(req, res, next) {
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE author LIKE ?', [formattedAuthor]);
+    const [rows] = await connection.execute('SELECT * FROM books WHERE author LIKE ?', [formattedAuthor]);
     res.render('author', { title: author, name: author, books: rows, isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
     console.log(error);
@@ -545,7 +537,7 @@ router.post('/books/read/:id', async function(req, res, next) {
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
+    const [rows] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
     res.render('read', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
     console.log(error);
@@ -564,7 +556,7 @@ router.post('/books/download/:id', async function(req, res, next) {
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    const [rows, fields] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
+    const [rows] = await connection.execute('SELECT * FROM books WHERE id = ?', [req.params.id]);
     res.render('download', { title: rows[0].bookTitle, book: rows[0], isLoggedIn: req.session.isLoggedIn, user: req.session.username });
   } catch (error) {
     console.log(error);
@@ -583,25 +575,16 @@ router.post('/uploadbook', upload.single('file'), async function(req, res, next)
   try {
     connection = await getConnection();
     await connection.query(`USE ${process.env.DB_NAME}`);
-    
     const { bookTitle, author, genre, rating, description, tags } = req.body;
     const filePath = req.file ? req.file.path : null;
-
-    // Content is the uploaded file
     const content = filePath ? fs.readFileSync(filePath, 'utf8') : null;
 
-    // Log the values to debug
-    console.log({ bookTitle, author, genre, rating, description, tags, content });
-
-    // Check for undefined values and handle them
     if (!bookTitle || !author || !genre) {
       throw new Error('Missing required fields');
     }
 
-    // Insert book details into the database
     await connection.execute('INSERT INTO books (bookTitle, author, genre, rating, summary, tags, content) VALUES (?, ?, ?, ?, ?, ?, ?)', [bookTitle, author, genre, rating, description, tags, content]);
 
-    // Insert uploaded book title into user's uploadedBooks
     await connection.execute('UPDATE user SET uploadedBooks = ? WHERE username = ?', [bookTitle, req.session.username]);
     
     res.redirect('/books');
@@ -617,7 +600,6 @@ router.post('/uploadbook', upload.single('file'), async function(req, res, next)
 
 router.post('/books/comments/:id', async function(req, res, next) {
   if (!req.session.isLoggedIn) {
-    // Redirect to login page
     return res.redirect('/login');
   }
 
@@ -632,7 +614,6 @@ router.post('/books/comments/:id', async function(req, res, next) {
     const bookId = req.params.id;
     const username = req.session.username;
 
-    //insert comment into database
     await connection.execute('INSERT INTO comment (id, bookId, username, comment) VALUES (?, ?, ?, ?)', [id, bookId, username, comment]);
 
     res.redirect(`/books/${bookId}`);

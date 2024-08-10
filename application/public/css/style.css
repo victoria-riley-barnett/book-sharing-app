@@ -262,16 +262,25 @@ background-color: #304463;
   color: #FFC7ED;
 }
 
-/*
-.search form input {
-  background-color: #304463;
-  color: #FFF8DB;
-}
-.search form button {
-  background-color: #304463;
-  color: #FFF8DB;
+.search-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-left:  15px;
 }
 
+
+.search-container form input {
+  background-color: #304463;
+  color: #FFF8DB;
+}
+.search-container form button {
+  background-color: #304463;
+  color: #FFF8DB;
+  padding: 5px;
+}
+
+/*
 .search {
   display: flex;
   flex-direction: row;
@@ -357,8 +366,16 @@ background-color: #304463;
   padding: 10px;
 }
 
-fieldset form ul li input {
-  width: 20%;
+fieldset {
+  width: 50%;
+  
+  margin: 0 auto;
+  margin-top: 1em;
+}
+
+#registration-remind {
+  text-decoration: underline;
+  color: #FFC7ED;
 }
 
 .comment {
