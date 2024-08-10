@@ -9,6 +9,9 @@ const indexRouter = require("./routes/index");
 const usersRouter = require("./routes/users");
 const { title } = require("process");
 const session = require("express-session");
+const MySQLStore = require('express-mysql-session')(session);
+const flash = require('express-flash');
+
 //call dbloader to load the database
 require("./bin/dbloader");
 
@@ -31,8 +34,13 @@ const breakParagraphs = function(text) {
   return paragraphs;
 }
 
+const ifEquals = function(arg1, arg2, options) {
+  return (arg1 == arg2) ? options.fn(this) : options.inverse(this);
+}
 
 const app = express();
+
+const sessionStore = new MySQLStore({}, require('./conf/database'));
 
 app.engine(
   "hbs",
@@ -41,15 +49,19 @@ app.engine(
     partialsDir: path.join(__dirname, "views/partials"), // where to look for partials
     extname: ".hbs", //expected file extension for Handlebars files
     defaultLayout: "layout", //default layout for app, general template for all pages in app
-    helpers: { splitTags, breakParagraphs }, //adding new helpers to Handlebars for extra functionality
+    helpers: { splitTags, breakParagraphs, ifEquals }, //adding new helpers to Handlebars for extra functionality
   })
 );
 
+
 app.use(session({
+  key: 'csid',
   secret: 'user_key',
+  store: sessionStore,
   resave: false,
-  saveUninitialized: true,
-  cookie: { secure: false }
+  saveUninitialized: false,
+  //true with SSL/TSL certificate
+  cookie: { secure: false, maxAge: 1000*60*30 }
 }));
 
 app.get('/logout', (req, res) => {
@@ -73,7 +85,7 @@ app.get("/download/:filename", (req, res) => {    const filePath = __dirname + "
       }    });
 });
 
-app.listen( 3001, () => console.log("Server listening to port " + 3001))
+app.listen( process.env.LISTEN_PORT, () => console.log("Server listening to port " + process.env.LISTEN_PORT))
 
 // view engine setup
 app.set("views", path.join(__dirname, "views"));
@@ -83,8 +95,8 @@ app.set("view engine", "hbs");
 app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-
+app.use(cookieParser("user_key"));
+app.use(flash());
 app.use(favicon(__dirname + '/public/favicon.ico'));
 app.use("/public", express.static(path.join(__dirname, "public")));
 

@@ -9,6 +9,9 @@
         <h1>Welcome, {{user}}</h1>
         <p>Email: {{email}}</p>
         <div>
+            <br>
+            <hr>
+            <br>
             <h2>Favorited Books</h2>
             <ul>
                 {{#each favBooks}}
@@ -17,10 +20,13 @@
                     
                 {{/each}}
             </ul>
+            <br>
+            <hr>
+            <br>
             <h2>Uploaded Books</h2>
             <ul>
                 {{#each uploadedBooks}}
-                    <li>{{this}}</li>
+                    <li><a href="/books/{{id}}">{{this.bookTitle}}</a></li>
                 {{/each}}
             </ul>
         </div>

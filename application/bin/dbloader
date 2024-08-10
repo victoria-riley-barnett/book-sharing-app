@@ -1,5 +1,6 @@
 "use strict";
 const mysql = require("mysql2/promise");
+require("dotenv").config();
 
 function displayWarningMessage(warning) {
   switch (warning.Code) {
@@ -14,11 +15,13 @@ function displayWarningMessage(warning) {
 
 async function getConnection() {
   return await mysql.createConnection({
-    host: "127.0.0.1",
+    host: process.env.DB_HOST, //Your DB host
     //TODO make sure to change to the user you want to use
-    user: "root", //Your DB username
+    user: process.env.DB_USER, //Your DB username
     //TODO make sure to change to the correct password for your user.
-    password: "12345678", //Your DB password
+    password: process.env.DB_PASS, //Your DB password
+    port: process.env.DB_PORT, //Your DB port
+    name: process.env.DB_NAME, //Your DB name
   });
 }
 
@@ -88,7 +91,7 @@ async function makeCommentsTable(connection) {
     ` CREATE TABLE IF NOT EXISTS comment (
       id INT AUTO_INCREMENT PRIMARY KEY,
       bookId INT NOT NULL,
-      userId INT NOT NULL,
+      username TEXT NOT NULL,
       comment TEXT NOT NULL,
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
