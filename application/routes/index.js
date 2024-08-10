@@ -12,7 +12,6 @@ const flash = require('express-flash');
 require('dotenv').config();
 
 
-
 var books = [
   { id: 1, bookTitle: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Fiction", rating: 5, summary: "The Great Gatsby is a novel by American author F. Scott Fitzgerald. The story takes place in 1922, during the Roaring Twenties, a time of prosperity in the United States after World War I. The book received critical acclaim and is generally considered Fitzgerald's best work. It is also widely regarded as a 'Great American Novel' and a literary classic, capturing the essence of an era. The Modern Library named it the second best English-language novel of the 20th century.", tags: ["Fiction", "Classic", "American-Literature"]},
   { id: 2, bookTitle: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction", rating: 5, summary: "To Kill a Mockingbird is a novel by Harper Lee published in 1960. It was immediately successful, winning the Pulitzer Prize, and has become a classic of modern American literature. The plot and characters are loosely based on Lee's observations of her family, her neighbors and an event that occurred near her hometown of Monroeville, Alabama, in 1936, when she was 10 years old.", tags: ["Fiction", "Classic", "American-Literature"]},
@@ -161,12 +160,19 @@ async function getComments(bookId){
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
+  req.flash('info', 'Welcome to OpenBookReader!');
   res.render('index', { title: 'Home', name:"OpenBookReader", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
 });
 
 router.get('/index', function(req, res, next ) {
   res.render('index', { title: 'Home', name:"OpenBookReader", isLoggedIn: req.session.isLoggedIn, user: req.session.username });
 });
+
+router.get('/addflash', function(req, res, next) {
+  req.flash('info', 'Welcome to OpenBookReader!');
+  res.redirect('/');
+}
+);
 
 router.get('/books', async function(req, res, next) {
   let connection = null;
@@ -252,8 +258,8 @@ router.post('/login', async function(req, res, next) {
     const user = rows[0];
     const passwordMatch = await bcrypt.compare(password, user.password);
     if (!passwordMatch) {
-      return res.status(400).send("Invalid username or password.");
       req.flash('error', 'Invalid username or password.');
+      return res.redirect('/login');
     }
 
     if (user) {
@@ -264,12 +270,13 @@ router.post('/login', async function(req, res, next) {
         if (err) {
           console.error(err);
         }
+        req.flash('info', 'You are now logged in.');
         res.redirect(`/profile?user=${username}`);
-        req.flash('success', 'Now logged in.');
       }
       );
     } else {
       req.flash('error', 'Invalid username or password.');
+      res.redirect('/login');
     }
   } catch (error) {
     console.log(error);
@@ -281,6 +288,18 @@ router.post('/login', async function(req, res, next) {
     }
   }
 });
+
+router.get('/logout', function(req, res, next) {
+  req.session.destroy(err => {
+    if (err) {
+      return console.log(err);
+    }
+    req.flash('success', 'You have been logged out');
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+}
+);
 
 router.get('/profile', async function(req, res, next) {
   let connection;

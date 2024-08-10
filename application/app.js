@@ -34,8 +34,12 @@ const breakParagraphs = function(text) {
   return paragraphs;
 }
 
-const ifEquals = function(arg1, arg2, options) {
-  return (arg1 == arg2) ? options.fn(this) : options.inverse(this);
+const ifEquals = function(arg1, arg2) {
+  return (arg1 == arg2) ? true : false;
+}
+
+const notEmpty = function(obj) {
+  return obj && obj.constructor === Object && Object.keys(obj).length > 0;
 }
 
 const app = express();
@@ -49,7 +53,11 @@ app.engine(
     partialsDir: path.join(__dirname, "views/partials"), // where to look for partials
     extname: ".hbs", //expected file extension for Handlebars files
     defaultLayout: "layout", //default layout for app, general template for all pages in app
-    helpers: { splitTags, breakParagraphs, ifEquals }, //adding new helpers to Handlebars for extra functionality
+    helpers: { splitTags: splitTags,
+      breakParagraphs: breakParagraphs,
+      ifEquals: ifEquals,
+      notEmpty: notEmpty
+    } //adding new helpers to Handlebars for extra functionality
   })
 );
 
@@ -67,10 +75,12 @@ app.use(session({
 app.get('/logout', (req, res) => {
   req.session.destroy(err => {
     if (err) {
-      return res.status(500).send('Failed to logout');
+      return console.log(err);
     }
     res.clearCookie('connect.sid'); // Adjust the cookie name if different
     res.status(200).send('Logged out');
+    req.flash('success', 'You have been logged out');
+    res.redirect('/logout');
   });
 });
 

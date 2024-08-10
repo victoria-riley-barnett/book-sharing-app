@@ -2,6 +2,9 @@
 {{> head}}
 {{> header}}
 <body>
+  {{#if (notEmpty messages)}}
+    {{> renderMessage messages=messages}}
+  {{/if}}
   {{{body}}}
   {{> footer}}
 </body>

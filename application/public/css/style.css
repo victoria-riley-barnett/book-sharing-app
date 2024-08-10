@@ -376,12 +376,35 @@ fieldset form ul li input {
   cursor: pointer;
 }
 
+.alert {
+  position: fixed;
+  width: 16em;
+  margin: auto;
+  left: 20%;
+  top: 1.2%;
+  padding: 5px;
+  text-align: center;
+  border-radius: 5px;
+  z-index: 1000 !important;
+}
+
+.alert-info {
+  background-color: #FFC7ED;
+  color: #304463;
+  border: 1px solid #7D8ABC;
+}
+
+.alert-error {
+  background-color: red;
+  color: #FFF8DB;
+  border: 1px solid #304463;
+}
+
 @media (max-width: 700px) {
   .nav-container .logo{
     font-size: 1.2rem;
     z-index: 2;
   }
-
   .nav {
     flex-direction: column;
     gap: 2rem;

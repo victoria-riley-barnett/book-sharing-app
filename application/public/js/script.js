@@ -158,3 +158,18 @@ async function addToFavorites(bookId) {
       alert('An error occurred');
     }
   }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const flashMessage = document.getElementById('flash-message');
+    
+    if (flashMessage) {
+      setTimeout(function() {
+        flashMessage.style.transition = 'opacity 0.5s ease';
+        flashMessage.style.opacity = '0';
+        
+        setTimeout(function() {
+          flashMessage.style.display = 'none';
+        }, 500); // Match the duration of the transition
+      }, 2000); // 4 seconds delay
+    }
+  });
