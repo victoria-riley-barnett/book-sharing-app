@@ -1,27 +1,32 @@
-# CSC 317 Course Project
+# A book-sharing web app
 
-## Purpose
+CSC 317 course project. Readers register, log in, upload a book with its cover and tags,
+and browse what others have added.
 
-The purpose of this repository is to store all the code for your web application. This also includes the history of all commits made and who made them. Only code submitted on the master branch will be graded.
+Express with server-rendered Handlebars views, MySQL for data and sessions, bcrypt for
+passwords, multer for uploads.
 
-Please follow the instructions below and fill in the information requested when prompted.
+## Run
 
-## Student Information
+```sh
+cd application
+npm install
+npm run builddb     # creates and loads the schema
+npm start           # http://localhost:3000
+```
 
-|               | Information   |
-|:-------------:|:-------------:|
-| Student Name  | Victoria Barnett |
-| Student ID    | 923774550 |
-| Student Email | rbarnett@sfsu.edu |
+Set the database connection in the environment, since `conf/database.js` reads it there:
 
+```sh
+DB_HOST=localhost DB_USER=... DB_PASS=... DB_NAME=... DB_PORT=3306 npm start
+```
 
+## Layout
 
-# Build/Run Instructions
-
-## Build Instructions
-1. Install NodeJS
-2. In the application folder, run "npm install"
-
-## Run Instructions
-1. Run "npm start" in the application folder
-2. Visit http://localhost:3000/
+| Path | Purpose |
+| --- | --- |
+| `application/app.js` | Express setup, session store, view engine |
+| `application/routes/index.js` | registration, login, books, upload, profile, legal pages |
+| `application/views/` | Handlebars templates |
+| `application/bin/dbloader` | schema creation and seed data |
+| `application/conf/database.js` | pool configuration from environment |
