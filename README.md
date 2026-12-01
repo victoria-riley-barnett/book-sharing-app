@@ -1,6 +1,6 @@
 # A book-sharing web app
 
-CSC 317 course project. Readers register, log in, upload a book with its cover and tags,
+Readers register, log in, upload a book with its cover and tags,
 and browse what others have added.
 
 Express with server-rendered Handlebars views, MySQL for data and sessions, bcrypt for
